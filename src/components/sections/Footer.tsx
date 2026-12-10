@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
@@ -15,7 +16,7 @@ import { getSiteInfo, renderCopyright, whatsAppLink } from "@/lib/site-settings"
  * database, so every page keeps rendering `<Footer />` unchanged. The
  * locale-dependent link columns live in the client `FooterNav`.
  */
-export default async function Footer() {
+async function FooterContent() {
   const site = await getSiteInfo();
 
   const waHref = whatsAppLink(site.whatsapp);
@@ -88,5 +89,21 @@ export default async function Footer() {
         </p>
       </Container>
     </footer>
+  );
+}
+
+export default function Footer() {
+  return (
+    <Suspense
+      fallback={
+        <footer className="bg-[#0b1b2b] text-white/80">
+          <Container className="py-12">
+            <div className="h-40" />
+          </Container>
+        </footer>
+      }
+    >
+      <FooterContent />
+    </Suspense>
   );
 }

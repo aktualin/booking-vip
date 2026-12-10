@@ -1,5 +1,6 @@
 import "server-only";
 
+import dns from "node:dns";
 import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
@@ -39,6 +40,7 @@ let cachedApp: App | null = null;
 
 function getFirebaseApp(): App {
   if (!cachedApp) {
+    dns.setDefaultResultOrder("ipv4first");
     cachedApp = getApps()[0] ?? initializeApp({ credential: cert(readServiceAccount()) });
   }
   return cachedApp;

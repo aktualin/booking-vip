@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import { UserIcon } from "@/components/icons";
 import Logo from "./Logo";
 import NavBar from "./NavBar";
 import LocaleMenu from "./LocaleMenu";
@@ -63,18 +62,10 @@ export default function Header({
         </Link>
 
         <div className="flex flex-1 items-center justify-end gap-3">
-          <UserMenu solid={solid} />
           <div className="text-xs lg:hidden">
             <LocaleMenu variant={solid ? "solid" : "overlay"} />
           </div>
-          <button
-            aria-label={t("nav.account")}
-            className={`flex h-9 w-9 items-center justify-center rounded-full lg:hidden ${
-              solid ? "bg-canvas text-ink" : "bg-white/20 text-white"
-            }`}
-          >
-            <UserIcon width={18} height={18} />
-          </button>
+          <UserMenu solid={solid} />
         </div>
       </Container>
 
