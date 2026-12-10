@@ -28,10 +28,10 @@ const configured =
 export const SITE_URL = configured || "http://localhost:3000";
 
 /** Public brand name used in titles, schema and share cards. */
-export const SITE_NAME = "Bali VIP Fasttrack";
+export const SITE_NAME = "BALI FAST TRIP";
 
 /** Short one-liner used in the title and social cards. */
-export const SITE_TAGLINE = "Fast Track Bandara Bali, e-VOA & Transport VIP";
+export const SITE_TAGLINE = "Airport Fast Track, e-VOA & Transport VIP";
 
 /** Full meta description (~160 characters). */
 export const SITE_DESCRIPTION =
@@ -46,7 +46,7 @@ export const SITE_KEYWORDS = [
   "meet and greet bandara bali",
   "vip airport service bali",
   "jasa fast track bandara",
-  "bali vip fasttrack",
+  "bali fast trip",
   "evoa indonesia",
   "e-voa bali",
   "visa on arrival bali",

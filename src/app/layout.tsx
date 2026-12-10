@@ -53,8 +53,16 @@ export const metadata: Metadata = {
         },
       }
     : {}),
+  manifest: "/site.webmanifest",
   icons: {
-    icon: [{ url: "/favicon.ico" }, { url: "/BIMI.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+    ],
   },
   robots: {
     index: true,
@@ -79,7 +87,7 @@ const SITE_SCHEMA = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: absoluteUrl("/BIMI.svg"),
+      logo: absoluteUrl("/android-chrome-512x512.png"),
       description: SITE_TAGLINE,
       areaServed: { "@type": "Country", name: "Indonesia" },
     },
