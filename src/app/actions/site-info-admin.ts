@@ -83,6 +83,33 @@ export async function saveSiteInfoAction(
     };
   }
 
+  const email = str("email");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return {
+      ok: false,
+      error: "Alamat email tidak valid.",
+      field: "email",
+    };
+  }
+
+  const appStoreUrl = str("appStoreUrl");
+  if (appStoreUrl && !isHttpUrl(appStoreUrl)) {
+    return {
+      ok: false,
+      error: "URL App Store harus diawali http:// atau https://.",
+      field: "appStoreUrl",
+    };
+  }
+
+  const playStoreUrl = str("playStoreUrl");
+  if (playStoreUrl && !isHttpUrl(playStoreUrl)) {
+    return {
+      ok: false,
+      error: "URL Google Play harus diawali http:// atau https://.",
+      field: "playStoreUrl",
+    };
+  }
+
   const termsHtml = String(values.termsHtml ?? "");
   const privacyHtml = String(values.privacyHtml ?? "");
 
@@ -99,6 +126,10 @@ export async function saveSiteInfoAction(
         companyName: str("companyName"),
         address: str("address"),
         social: { instagram, whatsapp, facebook },
+        email,
+        phone: str("phone"),
+        appStoreUrl,
+        playStoreUrl,
         copyrightText: str("copyrightText"),
         termsHtml,
         privacyHtml,

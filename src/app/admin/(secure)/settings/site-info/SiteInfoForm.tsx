@@ -68,6 +68,10 @@ export default function SiteInfoForm() {
       instagram: values.instagram,
       whatsapp: values.whatsapp,
       facebook: values.facebook,
+      email: values.email,
+      phone: values.phone,
+      appStoreUrl: values.appStoreUrl,
+      playStoreUrl: values.playStoreUrl,
       copyrightText: values.copyrightText,
       termsHtml: values.termsHtml,
       privacyHtml: values.privacyHtml,
@@ -190,6 +194,72 @@ export default function SiteInfoForm() {
         </div>
         <p className="mt-3 text-[12px] text-[var(--admin-muted)]">
           Ikon hanya muncul di footer kalau link-nya diisi.
+        </p>
+      </section>
+
+      {/* — Kontak — */}
+      <section className={`${adminClass.panel} mt-5 p-5 sm:p-6`}>
+        <h2 className="mb-4 text-[14px] font-semibold text-[var(--admin-ink)]">
+          Kontak
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label className="block">
+            <span className={adminClass.label}>Email</span>
+            <input
+              type="email"
+              value={values.email}
+              onChange={(e) => set("email", e.target.value)}
+              placeholder="cs@balifasttrip.com"
+              className={`${adminClass.input} mt-1.5 ${fieldError === "email" ? "border-danger" : ""}`}
+            />
+          </label>
+
+          <label className="block">
+            <span className={adminClass.label}>Call Center</span>
+            <input
+              type="text"
+              value={values.phone}
+              onChange={(e) => set("phone", e.target.value)}
+              placeholder="+62 812 3456 7890"
+              className={`${adminClass.input} mt-1.5 ${fieldError === "phone" ? "border-danger" : ""}`}
+            />
+          </label>
+        </div>
+        <p className="mt-3 text-[12px] text-[var(--admin-muted)]">
+          Muncul di kolom kontak pada footer. Kosongkan kalau belum ada.
+        </p>
+      </section>
+
+      {/* — Aplikasi — */}
+      <section className={`${adminClass.panel} mt-5 p-5 sm:p-6`}>
+        <h2 className="mb-4 text-[14px] font-semibold text-[var(--admin-ink)]">
+          Aplikasi
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label className="block">
+            <span className={adminClass.label}>URL App Store</span>
+            <input
+              type="text"
+              value={values.appStoreUrl}
+              onChange={(e) => set("appStoreUrl", e.target.value)}
+              placeholder="https://apps.apple.com/app/…"
+              className={`${adminClass.input} mt-1.5 ${fieldError === "appStoreUrl" ? "border-danger" : ""}`}
+            />
+          </label>
+
+          <label className="block">
+            <span className={adminClass.label}>URL Google Play</span>
+            <input
+              type="text"
+              value={values.playStoreUrl}
+              onChange={(e) => set("playStoreUrl", e.target.value)}
+              placeholder="https://play.google.com/store/apps/details?id=…"
+              className={`${adminClass.input} mt-1.5 ${fieldError === "playStoreUrl" ? "border-danger" : ""}`}
+            />
+          </label>
+        </div>
+        <p className="mt-3 text-[12px] text-[var(--admin-muted)]">
+          Badge aplikasi di footer hanya tampil kalau URL-nya diisi.
         </p>
       </section>
 

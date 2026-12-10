@@ -93,6 +93,23 @@ export const en = {
   "footer.awards": "Awards",
   "footer.followUs": "Follow us",
   "footer.copyright": "© 2026 BALI FAST TRIP",
+  "footer.brandBlurb":
+    "Airport fast track, private transfers, curated tours, and Indonesian eVOA — one concierge for your whole journey.",
+  "footer.downloadApp": "Get the app",
+  "footer.appStore": "App Store",
+  "footer.googlePlay": "Google Play",
+  "footer.contactUs": "Contact us",
+  "footer.officialPartner": "Official partner · Wonderful Indonesia",
+  "footer.trusted": "Trusted airport concierge",
+  "footer.downloadOn": "Download on the",
+  "footer.getItOn": "Get it on",
+
+  // Home service shortcuts
+  "home.shortcutsTitle": "What can we help you with?",
+  "home.shortcutVip": "Meet & greet, fast track, lounge",
+  "home.shortcutTransport": "Private transfers & chauffeur",
+  "home.shortcutTour": "Curated tours across Indonesia",
+  "home.shortcutEvoa": "Visa on arrival, online",
 
   // Bottom tab bar
   "tabBar.home": "Home",

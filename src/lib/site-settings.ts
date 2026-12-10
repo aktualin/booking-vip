@@ -1,5 +1,18 @@
 import { connection } from "next/server";
 import { db } from "@/prisma/db";
+import {
+  DEFAULT_SITE_INFO,
+  SITE_INFO_SETTING_KEY,
+  type SiteInfoDTO,
+} from "@/lib/site-info.shared";
+
+export {
+  DEFAULT_SITE_INFO,
+  SITE_INFO_SETTING_KEY,
+  renderCopyright,
+  whatsAppLink,
+} from "@/lib/site-info.shared";
+export type { SiteInfoDTO } from "@/lib/site-info.shared";
 
 /**
  * Site identity & legal documents.
@@ -14,47 +27,19 @@ import { db } from "@/prisma/db";
  *     "instagram": "https://instagram.com/…",
  *     "whatsapp": "62812…",
  *     "facebook": "https://facebook.com/…",
+ *     "email": "cs@…",
+ *     "phone": "+62 …",
+ *     "appStoreUrl": "https://apps.apple.com/…",
+ *     "playStoreUrl": "https://play.google.com/…",
  *     "copyrightText": "© {year} PT BALI FAST TRIP. All rights reserved.",
  *     "termsHtml": "<h2>…</h2>",
  *     "privacyHtml": "<h2>…</h2>"
  *   }
+ *
+ * The pure helpers (type, defaults, WhatsApp link, copyright) live in
+ * `site-info.shared.ts` so the footer's client view can import them without
+ * pulling the database into the browser bundle.
  */
-
-export const SITE_INFO_SETTING_KEY = "site.info";
-
-export type SiteInfoDTO = {
-  /** The registered company name (nama PT). */
-  companyName: string;
-  /** The company address shown in the footer. */
-  address: string;
-  /** Instagram profile URL. */
-  instagram: string;
-  /** WhatsApp number or URL — normalised to a `wa.me` link when rendered. */
-  whatsapp: string;
-  /** Facebook page URL. */
-  facebook: string;
-  /**
-   * The copyright line. `{year}` is replaced with the current year and
-   * `{company}` with the company name at render time.
-   */
-  copyrightText: string;
-  /** Terms of Service content (HTML from the rich-text editor). */
-  termsHtml: string;
-  /** Privacy Policy content (HTML from the rich-text editor). */
-  privacyHtml: string;
-};
-
-/** The configuration used when nothing has been saved yet. */
-export const DEFAULT_SITE_INFO: SiteInfoDTO = {
-  companyName: "PT BALI FAST TRIP",
-  address: "",
-  instagram: "",
-  whatsapp: "",
-  facebook: "",
-  copyrightText: "© {year} {company}. All rights reserved.",
-  termsHtml: "",
-  privacyHtml: "",
-};
 
 /** Read a string field from the stored JSON value. */
 function readString(value: unknown, fallback: string): string {
@@ -87,6 +72,10 @@ export function parseSiteInfo(raw: unknown): SiteInfoDTO {
     instagram: readString(social.instagram ?? value.instagram, "").trim(),
     whatsapp: readString(social.whatsapp ?? value.whatsapp, "").trim(),
     facebook: readString(social.facebook ?? value.facebook, "").trim(),
+    email: readString(value.email, "").trim(),
+    phone: readString(value.phone, "").trim(),
+    appStoreUrl: readString(value.appStoreUrl, "").trim(),
+    playStoreUrl: readString(value.playStoreUrl, "").trim(),
     copyrightText: normaliseBrandText(
       readString(value.copyrightText, DEFAULT_SITE_INFO.copyrightText).trim(),
     ),
@@ -139,6 +128,10 @@ export async function saveSiteInfo(info: SiteInfoDTO): Promise<void> {
       whatsapp: info.whatsapp,
       facebook: info.facebook,
     },
+    email: info.email,
+    phone: info.phone,
+    appStoreUrl: info.appStoreUrl,
+    playStoreUrl: info.playStoreUrl,
     copyrightText: info.copyrightText,
     termsHtml: info.termsHtml,
     privacyHtml: info.privacyHtml,
@@ -160,43 +153,4 @@ export async function saveSiteInfo(info: SiteInfoDTO): Promise<void> {
     key: SITE_INFO_SETTING_KEY,
     value: value as never,
   });
-}
-
-/**
- * Turn the stored WhatsApp value into a clickable link.
- *
- * Accepts a full URL (`https://wa.me/…`, `https://api.whatsapp.com/…`) or a
- * bare phone number — Indonesian leading zeros become the `62` country code.
- * Returns null when the value cannot produce a link.
- */
-export function whatsAppLink(raw: string): string | null {
-  const value = raw.trim();
-  if (!value) return null;
-
-  if (/^https?:\/\//i.test(value)) return value;
-
-  const digits = value.replace(/[^\d]/g, "");
-  if (digits.length < 8) return null;
-
-  // Local Indonesian format: 08xx → 628xx.
-  const normalised = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
-  return `https://wa.me/${normalised}`;
-}
-
-/**
- * Render the copyright line: `{year}` becomes the current year and
- * `{company}` the configured company name (falling back to the built-in
- * brand when no company was set).
- */
-export function renderCopyright(
-  text: string,
-  companyName: string,
-  now: Date = new Date(),
-): string {
-  const company = companyName.trim() || "PT BALI FAST TRIP";
-  const template = text.trim() || DEFAULT_SITE_INFO.copyrightText;
-
-  return template
-    .replace(/\{year\}/gi, String(now.getFullYear()))
-    .replace(/\{company\}/gi, company);
 }

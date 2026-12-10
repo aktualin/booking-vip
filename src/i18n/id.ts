@@ -95,6 +95,23 @@ export const id: Record<DictKey, string> = {
   "footer.awards": "Penghargaan",
   "footer.followUs": "Ikuti kami",
   "footer.copyright": "© 2026 BALI FAST TRIP",
+  "footer.brandBlurb":
+    "Fast track bandara, transport privat, tour pilihan, dan eVOA Indonesia — satu layanan untuk seluruh perjalanan Anda.",
+  "footer.downloadApp": "Unduh aplikasi",
+  "footer.appStore": "App Store",
+  "footer.googlePlay": "Google Play",
+  "footer.contactUs": "Hubungi kami",
+  "footer.officialPartner": "Mitra resmi · Wonderful Indonesia",
+  "footer.trusted": "Konsultan bandara tepercaya",
+  "footer.downloadOn": "Unduh di",
+  "footer.getItOn": "Tersedia di",
+
+  // Home service shortcuts
+  "home.shortcutsTitle": "Ada yang bisa kami bantu?",
+  "home.shortcutVip": "Meet & greet, fast track, lounge",
+  "home.shortcutTransport": "Transport privat & sopir",
+  "home.shortcutTour": "Tour pilihan di seluruh Indonesia",
+  "home.shortcutEvoa": "Visa on arrival, online",
 
   // Bottom tab bar
   "tabBar.home": "Beranda",

@@ -22,7 +22,8 @@
     "e2e:loyalty": "node scripts/tmp/loyalty-e2e.mjs",
     "images": "node --experimental-strip-types scripts/fetch-images.mts",
     "images:upload": "node --experimental-strip-types scripts/upload-images.mts",
-    "images:prune": "node --experimental-strip-types scripts/upload-images.mts prune"
+    "images:prune": "node --experimental-strip-types scripts/upload-images.mts prune",
+    "db:seed-home-seo": "node --experimental-strip-types scripts/seed-home-seo.mts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1166.0",

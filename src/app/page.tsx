@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import { ArticleCard, PromoCard, ProductCard } from "@/components/cards";import BottomTabBar from "@/components/sections/BottomTabBar";
-import BannerStrip from "@/components/sections/BannerStrip";
+import BannerCarousel from "@/components/sections/BannerCarousel";
 import Footer from "@/components/sections/Footer";
+import ServiceShortcuts from "@/components/sections/ServiceShortcuts";
 import HeroSearch from "@/components/sections/HeroSearch";
 import HomePopup from "@/components/sections/HomePopup";
 import RecentSearches from "@/components/sections/RecentSearches";
@@ -117,6 +118,7 @@ export default function Home() {
       <Header />
       <HomePopup />
       <HeroSearch />
+      <ServiceShortcuts />
       <RecentSearches />
 
       <Suspense fallback={<HomeBodySkeleton />}>
@@ -172,9 +174,6 @@ async function HomeBody() {
   const serviceSeoLinks = seoLinksOf(seoLinks, "services");
   const serviceSeoTabs = seoTabsOf(seoLinks, "services");
 
-  // Banners are positional: [fast track, eVOA (not rendered), corporate].
-  const [fastTrackBanner, , corporateBanner] = banners;
-
   // Promos are scoped to a service line: only lines reachable from the nav
   // get a tab. The VIP nav entry points at the booking tool (/airport-vip)
   // while its DB line slug stays `vip-service` — the same alias HeroSearch
@@ -214,6 +213,9 @@ async function HomeBody() {
 
   return (
     <>
+      {/* Promotional banners — all active rows, in operator order */}
+      <BannerCarousel banners={banners} />
+
       {/* Special deals */}
       {promos.length > 0 ? (
         <SectionBand title="Special deals" emoji="🎉" titleKey="home.specialDeals" seeAllKey="section.seeAll">
@@ -227,20 +229,6 @@ async function HomeBody() {
 
       {/* Airport VIP Service — our products, original carousel style */}
       {band("vip-service")}
-
-      {/* Fast Track banner — DB-driven, hidden when there is no active banner */}
-      {fastTrackBanner ? (
-        <BannerStrip
-          title={fastTrackBanner.title.en}
-          tone={fastTrackBanner.tone ?? "from-sky-600 to-blue-800"}
-          compact
-          titleCopy={fastTrackBanner.title}
-          subtitleCopy={fastTrackBanner.subtitle}
-          ctaCopy={fastTrackBanner.cta}
-          imageUrl={fastTrackBanner.imageUrl}
-          href={fastTrackBanner.ctaHref ?? "/airport-vip"}
-        />
-      ) : null}
 
       {/* Transport — our products */}
       {band("transport")}
@@ -268,20 +256,6 @@ async function HomeBody() {
 
       {/* eVOA — our products */}
       {band("evoa")}
-
-      {/* Corporate banner — DB-driven, hidden when there is no active banner */}
-      {corporateBanner ? (
-        <BannerStrip
-          title={corporateBanner.title.en}
-          tone={corporateBanner.tone ?? "from-slate-700 to-slate-900"}
-          compact
-          titleCopy={corporateBanner.title}
-          subtitleCopy={corporateBanner.subtitle}
-          ctaCopy={corporateBanner.cta}
-          imageUrl={corporateBanner.imageUrl}
-          href={corporateBanner.ctaHref}
-        />
-      ) : null}
 
       {/* Articles / guides */}
       {articles.length > 0 ? (
