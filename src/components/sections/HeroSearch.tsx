@@ -374,12 +374,14 @@ export default function HeroSearch() {
     }
   }, [fields, lineSlug, options]);
 
-  // Fetch the place hierarchy for the grouped airport / city dropdowns.
+  // Fetch the place hierarchy for the grouped airport / city / destination dropdowns.
   useEffect(() => {
-    const kinds = new Set<"airport" | "city">();
+    const kinds = new Set<"airport" | "city" | "destination">();
     for (const f of fields) {
       if (f.kind === "select-airport") kinds.add("airport");
-      else if (f.kind === "select-city") kinds.add("city");
+      else if (f.kind === "select-city") {
+        kinds.add(lineSlug === "tour-package" ? "destination" : "city");
+      }
     }
 
     for (const kind of kinds) {
@@ -388,7 +390,7 @@ export default function HeroSearch() {
         setPlaceTrees((prev) => ({ ...prev, [kind]: tree }));
       });
     }
-  }, [fields, placeTrees]);
+  }, [fields, lineSlug, placeTrees]);
 
   // Restore the last submitted search (persisted on this device).
   useEffect(() => {
@@ -515,12 +517,22 @@ export default function HeroSearch() {
 
   const submit = () => {
     if (pending) return;
-    const href = bookingHref;
+
+    const tomorrowStr = () => {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return d.toISOString().slice(0, 10);
+    };
+    const nextDayStr = (iso: string) => {
+      const d = new Date(`${iso}T00:00:00`);
+      d.setDate(d.getDate() + 1);
+      return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : tomorrowStr();
+    };
+
+    let href = bookingHref;
     const params = new URLSearchParams();
 
-    // Only the keys of the fields this form actually has. A restored draft can
-    // still carry a field that was since renamed or removed, and without this
-    // the stale key would ride along in the URL forever.
+    // Only the keys of the fields this form actually has.
     const liveKeys = new Set<string>();
     for (const f of fields) {
       liveKeys.add(f.key);
@@ -536,6 +548,29 @@ export default function HeroSearch() {
     }
     params.set("service", service);
 
+    if (lineSlug === "transport") {
+      href = "/transport/armada";
+      const date = currentValues.datetime || tomorrowStr();
+      const time = currentValues.datetimeTime || "09:00";
+      params.set("date", date);
+      params.set("time", time);
+      params.set("returnDate", nextDayStr(date));
+      params.set("returnTime", "09:00");
+      params.set("totalDays", "1");
+      params.set("driverOption", "with_driver");
+    } else if (lineSlug === "tour-package") {
+      href = "/tour-package/paket";
+      const date = currentValues.startDate || tomorrowStr();
+      const time = currentValues.startDateTime || "09:00";
+      params.set("date", date);
+      params.set("time", time);
+      params.set("adults", currentValues.travelersAdults || "1");
+      if (currentValues.travelersChildren) params.set("children", currentValues.travelersChildren);
+      if (currentValues.travelersInfants) params.set("infants", currentValues.travelersInfants);
+    } else if (lineSlug === "evoa") {
+      href = "/evoa/apply";
+    }
+
     rememberSearch({
       service,
       href,
@@ -543,13 +578,9 @@ export default function HeroSearch() {
       savedAt: Date.now(),
     });
 
-    // Also store it in the database (cross-device history). Failures are
-    // ignored on purpose — the local copy above is enough to keep going.
     logSearch({ service, href, values: submitted });
 
     setPending(true);
-    // Safety net in case the navigation is interrupted — never leave the
-    // button stuck in its pending state.
     setTimeout(() => setPending(false), 1500);
     router.push(`${href}?${params.toString()}`);
   };
@@ -572,7 +603,7 @@ export default function HeroSearch() {
           tree = placeTrees.airport;
         } else if (f.kind === "select-city") {
           fieldOptions = options.city ?? [];
-          tree = placeTrees.city;
+          tree = lineSlug === "tour-package" ? placeTrees.destination : placeTrees.city;
         } else if (f.kind === "select-country") fieldOptions = options.country ?? [];
         else {
           fieldOptions = options[`serviceType:${lineSlug}`] ?? [];

@@ -1,6 +1,12 @@
 "use server";
 
 import { db } from "@/prisma/db";
+import { param } from "@prisma/orm-postgres/relational-core/expression";
+import {
+  embedText,
+  ensurePgVectorReady,
+  toPgVectorLiteral,
+} from "@/lib/vector-search";
 import type { SearchResult } from "@/types";
 
 export type StoredSearch = {
@@ -132,62 +138,142 @@ export async function searchCatalog(query: string): Promise<SearchResult[]> {
       .all();
     const lineById = new Map(lines.map((l) => [l.id, l]));
 
-    const products = await db.orm.public.Product
-      .select(
-        "slug",
-        "title",
-        "description",
-        "tone",
-        "lineId",
-        "serviceTypeId",
-        "airportId",
-        "fromPriceUsdCents",
-      )
-      .where((f) => f.active.eq(true))
-      .where((f) => f.isAddOn.eq(false))
-      .all();
-
     const needle = q.toLowerCase();
+    const likePattern = `%${q}%`;
+    const vectorReady = await ensurePgVectorReady();
 
-    const matched = products.filter((p) => {
-      const line = lineById.get(p.lineId);
-      return (
-        p.title.toLowerCase().includes(needle) ||
-        p.description.toLowerCase().includes(needle) ||
-        (line?.label ?? "").toLowerCase().includes(needle)
+    let results: SearchResult[] = [];
+
+    if (vectorReady) {
+      const qVec = toPgVectorLiteral(embedText(q));
+      const rows = await db.query(
+        db.raw.sql`
+          SELECT
+            p.slug,
+            p.title,
+            p.description,
+            p.tone,
+            p."fromPriceUsdCents",
+            sl.slug AS "lineSlug",
+            sl.label AS "lineLabel",
+            COALESCE(NULLIF(a.city, ''), a.name, d.name, '') AS "placeLabel",
+            (
+              (1.0 - (p."searchEmbedding" <=> ${param(qVec, { codecId: "pg/text@1" })}::vector))
+              + CASE WHEN (
+                  p.title ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(p."titleId", '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR p.description ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(p."descriptionId", '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(p.vendor, '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(p.ribbon, '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(sl.label, '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(st.name, '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(a.name, '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(a.city, '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(a."iataCode", '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR COALESCE(d.name, '') ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR p.included::text ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR p.requirements::text ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                  OR p.specs::text ILIKE ${param(likePattern, { codecId: "pg/text@1" })}
+                ) THEN 0.45 ELSE 0.0 END
+            )::float8 AS score
+          FROM "Product" p
+          INNER JOIN "ServiceLine" sl ON sl.id = p."lineId"
+          LEFT JOIN "ServiceType" st ON st.id = p."serviceTypeId"
+          LEFT JOIN "Airport" a ON a.id = p."airportId"
+          LEFT JOIN "Airport" d ON d.id = p."destinationId"
+          WHERE p.active = true
+            AND p."isAddOn" = false
+            AND p."searchEmbedding" IS NOT NULL
+          ORDER BY score DESC
+          LIMIT 24
+        `
+          .returnsRow({
+            slug: "pg/text@1",
+            title: "pg/text@1",
+            description: "pg/text@1",
+            tone: "pg/text@1",
+            fromPriceUsdCents: "pg/int4@1",
+            lineSlug: "pg/text@1",
+            lineLabel: "pg/text@1",
+            placeLabel: "pg/text@1",
+            score: "pg/float8@1",
+          })
+          .build(),
       );
-    });
 
-    // The place of each match, for the subtitle.
-    const placeIds = [
-      ...new Set(matched.map((p) => p.airportId).filter((id): id is string => id != null)),
-    ];
-    const placeById = new Map<string, string>();
-    if (placeIds.length > 0) {
-      const places = await db.orm.public.Airport
-        .select("id", "name", "city")
-        .where((f) => f.id.in(placeIds))
-        .all();
-      for (const place of places) {
-        placeById.set(place.id, place.city || place.name);
-      }
-    }
-
-    const results: SearchResult[] = matched.flatMap((p) => {
-      const line = lineById.get(p.lineId);
-      if (!line) return [];
-      return [
-        {
-          kind: line.label,
-          title: p.title,
-          subtitle: p.airportId ? (placeById.get(p.airportId) ?? "") : p.description,
-          href: `/${line.slug}/${p.slug}`,
-          tone: p.tone,
+      results = rows
+        .filter((r) => Number(r.score ?? 0) >= 0.18)
+        .map((r) => ({
+          kind: r.lineLabel ?? "",
+          title: r.title ?? "",
+          subtitle: r.placeLabel || r.description || "",
+          href: `/${r.lineSlug}/${r.slug}`,
+          tone: r.tone ?? "from-sky-400 to-blue-600",
           priceUsd:
-            p.fromPriceUsdCents != null ? p.fromPriceUsdCents / 100 : undefined,
-        },
+            r.fromPriceUsdCents != null
+              ? Number(r.fromPriceUsdCents) / 100
+              : undefined,
+        }));
+    } else {
+      const products = await db.orm.public.Product
+        .select(
+          "slug",
+          "title",
+          "titleId",
+          "description",
+          "descriptionId",
+          "tone",
+          "lineId",
+          "serviceTypeId",
+          "airportId",
+          "fromPriceUsdCents",
+        )
+        .where((f) => f.active.eq(true))
+        .where((f) => f.isAddOn.eq(false))
+        .all();
+
+      const matched = products.filter((p) => {
+        const line = lineById.get(p.lineId);
+        return (
+          p.title.toLowerCase().includes(needle) ||
+          (p.titleId ?? "").toLowerCase().includes(needle) ||
+          p.description.toLowerCase().includes(needle) ||
+          (p.descriptionId ?? "").toLowerCase().includes(needle) ||
+          (line?.label ?? "").toLowerCase().includes(needle)
+        );
+      });
+
+      const placeIds = [
+        ...new Set(matched.map((p) => p.airportId).filter((id): id is string => id != null)),
       ];
-    });
+      const placeById = new Map<string, string>();
+      if (placeIds.length > 0) {
+        const places = await db.orm.public.Airport
+          .select("id", "name", "city")
+          .where((f) => f.id.in(placeIds))
+          .all();
+        for (const place of places) {
+          placeById.set(place.id, place.city || place.name);
+        }
+      }
+
+      results = matched.flatMap((p) => {
+        const line = lineById.get(p.lineId);
+        if (!line) return [];
+        return [
+          {
+            kind: line.label,
+            title: p.title,
+            subtitle: p.airportId ? (placeById.get(p.airportId) ?? "") : p.description,
+            href: `/${line.slug}/${p.slug}`,
+            tone: p.tone,
+            priceUsd:
+              p.fromPriceUsdCents != null ? p.fromPriceUsdCents / 100 : undefined,
+          },
+        ];
+      });
+    }
 
     // Promos matching the query, linking to the line they belong to.
     const promos = await db.orm.public.Promo
