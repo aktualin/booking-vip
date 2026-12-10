@@ -7,6 +7,7 @@ import Container from "@/components/ui/Container";
 import Badge from "@/components/ui/Badge";
 import TabPills from "@/components/ui/TabPills";
 import Thumb from "@/components/ui/Thumb";
+import RelatedProductsSection from "@/components/sections/RelatedProductsSection";
 import type { PackageDTO, ProductDetailDTO } from "@/types";
 import { getProduct } from "@/app/actions/catalog";
 import { pickLang } from "@/lib/content";
@@ -400,6 +401,8 @@ export default function TourDetailClient() {
           </div>
         </div>
       </div>
+
+      <RelatedProductsSection lineSlug="tour-package" excludeSlug={product.slug} />
     </Container>
   );
 }

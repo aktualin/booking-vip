@@ -253,15 +253,19 @@ export async function getProduct(slug: string): Promise<ProductDetailDTO | null>
     // Get place name (EN + the optional ID variant)
     let placeLabel = "";
     let placeLabelId: string | null = null;
+    let airportCode: string | null = null;
+    let countryName: string | null = null;
     const airportId = product.airportId;
     if (airportId != null) {
       const airports = await db.orm.public.Airport
-        .select("name", "nameId", "city", "cityId")
+        .select("name", "nameId", "city", "cityId", "iataCode", "country")
         .where((f) => f.id.eq(airportId))
         .limit(1)
         .all();
       placeLabel = airports[0]?.city ?? airports[0]?.name ?? "";
       placeLabelId = airports[0]?.cityId ?? airports[0]?.nameId ?? null;
+      airportCode = airports[0]?.iataCode ?? null;
+      countryName = airports[0]?.country ?? null;
     }
 
     // Get the tour destination name (EN + the optional ID variant)
@@ -323,6 +327,62 @@ export async function getProduct(slug: string): Promise<ProductDetailDTO | null>
       }));
     }
 
+    // Gallery photos from Media
+    const mediaRows = await db.orm.public.Media
+      .select("url", "alt", "credit")
+      .where((f) => f.ownerType.eq("Product"))
+      .where((f) => f.ownerId.eq(product.id))
+      .where((f) => f.active.eq(true))
+      .orderBy((f) => f.sortOrder.asc())
+      .all();
+    const photos = mediaRows.map((m) => ({
+      url: m.url,
+      alt: m.alt,
+      credit: m.credit,
+    }));
+
+    // Amenities via ProductAmenity -> Amenity
+    const amenityJoins = await db.orm.public.ProductAmenity
+      .select("amenityId")
+      .where((f) => f.productId.eq(product.id))
+      .all();
+    const amenityIds = amenityJoins.map((a) => a.amenityId);
+    let amenities: string[] = [];
+    if (amenityIds.length > 0) {
+      const amenityRows = await db.orm.public.Amenity
+        .select("label")
+        .where((f) => f.id.in(amenityIds))
+        .all();
+      amenities = amenityRows.map((a) => a.label);
+    }
+
+    // Recent customer reviews
+    const reviewRows = await db.orm.public.Review
+      .select("id", "userId", "rating", "body", "createdAt")
+      .where((f) => f.subjectType.eq("product"))
+      .where((f) => f.subjectId.eq(product.id))
+      .orderBy((f) => f.createdAt.desc())
+      .limit(5)
+      .all();
+    const reviewUserIds = [...new Set(reviewRows.map((r) => r.userId))];
+    const userMap = new Map<string, string>();
+    if (reviewUserIds.length > 0) {
+      const users = await db.orm.public.User
+        .select("id", "name", "email")
+        .where((f) => f.id.in(reviewUserIds))
+        .all();
+      for (const u of users) {
+        userMap.set(u.id, u.name ?? u.email.split("@")[0] ?? "Guest");
+      }
+    }
+    const reviewsList = reviewRows.map((r) => ({
+      id: r.id,
+      userName: userMap.get(r.userId) ?? "Guest",
+      rating: r.rating,
+      body: r.body,
+      createdAt: r.createdAt.toISOString().slice(0, 10),
+    }));
+
     return {
       id: product.id,
       slug: product.slug,
@@ -376,10 +436,34 @@ export async function getProduct(slug: string): Promise<ProductDetailDTO | null>
       imageUrl: product.imageUrl,
       rating: product.rating ?? undefined,
       reviews: product.reviews ?? undefined,
+      airportCode,
+      countryName,
+      photos,
+      amenities,
+      reviewsList,
     };
   } catch (error) {
     console.error("[catalog] could not load product", error);
     return null;
+  }
+}
+
+/**
+ * Fetch related products in the same service line, excluding the current product.
+ */
+export async function getRelatedProducts(
+  lineSlug: string,
+  excludeSlug: string,
+  limit = 8,
+): Promise<ProductCardDTO[]> {
+  try {
+    const catalog = await getCatalog(lineSlug);
+    if (!catalog) return [];
+    return catalog.products
+      .filter((p) => p.slug !== excludeSlug)
+      .slice(0, limit);
+  } catch {
+    return [];
   }
 }
 

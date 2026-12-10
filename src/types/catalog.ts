@@ -104,6 +104,21 @@ export type ProductDetailDTO = {
   imageUrl?: string | null;
   rating?: number;
   reviews?: number;
+  /** Airport IATA code and country for the location card. */
+  airportCode?: string | null;
+  countryName?: string | null;
+  /** Product gallery photos from Media. */
+  photos?: { url: string; alt: string | null; credit: string | null }[];
+  /** Amenity labels from ProductAmenity. */
+  amenities?: string[];
+  /** Recent customer reviews from Review. */
+  reviewsList?: {
+    id: string;
+    userName: string;
+    rating: number;
+    body: string;
+    createdAt: string;
+  }[];
 };
 
 export type CatalogDTO = {
