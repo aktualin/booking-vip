@@ -3,7 +3,7 @@ import type { DictKey } from "./en";
 export const id: Record<DictKey, string> = {
   // Header / utility bar
   "header.signIn": "Masuk",
-  "header.ourVacationHome": "Beranda Liburan kami",
+  "header.ourVacationHome": "Beranda BALI FAST TRIP",
 
   // Locale menu
   "locale.language": "Bahasa",
@@ -19,7 +19,7 @@ export const id: Record<DictKey, string> = {
   // Hero
   "hero.heading1": "Halo, ",
   "hero.heading2": "liburan gaya?",
-  "hero.subtitle": "Booking VIP — fast track imigrasi & pengurusan dokumen di bandara Indonesia.",
+  "hero.subtitle": "BALI FAST TRIP — fast track imigrasi & pengurusan dokumen di bandara Indonesia.",
   "hero.search": "Ayo Cari",
   "hero.resume": "Terakhir dicari: ",
   "hero.resumeDevice": "— di perangkat ini",
@@ -94,7 +94,7 @@ export const id: Record<DictKey, string> = {
   "footer.secure": "Amankan transaksi Anda",
   "footer.awards": "Penghargaan",
   "footer.followUs": "Ikuti kami",
-  "footer.copyright": "© 2026 Bali VIP Fasttrack",
+  "footer.copyright": "© 2026 BALI FAST TRIP",
 
   // Bottom tab bar
   "tabBar.home": "Beranda",
@@ -389,7 +389,7 @@ export const id: Record<DictKey, string> = {
   "banner.evoaTitle": "Ajukan eVOA online dalam hitungan menit",
   "banner.evoaSubtitle": "Tanpa kunjungan kedutaan — disetujui dan diterima via email",
   "banner.evoaCta": "Ajukan sekarang",
-  "banner.corporateTitle": "Booking VIP untuk Perusahaan",
+  "banner.corporateTitle": "BALI FAST TRIP untuk Perusahaan",
   "banner.corporateSubtitle": "Manajemen perjalanan VIP untuk eksekutif dan tamu Anda",
   "banner.corporateCta": "Pelajari lebih lanjut",
 
@@ -588,7 +588,7 @@ export const id: Record<DictKey, string> = {
   "transport.continueToBooking": "Lanjut ke Form Pemesanan",
   "transport.backToVehicle": "Kembali ke mobil",
   "transport.termsHeading": "Syarat & Ketentuan Sewa Mobil",
-  "transport.termsIntro": "Ketentuan di bawah berlaku untuk setiap sewa mobil yang dipesan lewat Booking VIP.",
+  "transport.termsIntro": "Ketentuan di bawah berlaku untuk setiap sewa mobil yang dipesan lewat BALI FAST TRIP.",
   "transport.terms1Title": "1. Durasi sewa",
   "transport.terms1Body": "Satu hari sewa dihitung 12 jam penggunaan (hingga 23:59 jika mulai sewa setelah 12:00). Kelebihan waktu ditagih per jam tambahan sesuai tarif yang tertera pada paket.",
   "transport.terms2Title": "2. Konfirmasi & pembayaran",
@@ -1089,7 +1089,7 @@ export const id: Record<DictKey, string> = {
   "invoice.charged": "Ditagih: {amount}",
   "invoice.unpaid": "Menunggu pembayaran",
   "invoice.unpaidNote": "Invoice ini menjadi bukti pembayaran setelah transaksi selesai.",
-  "invoice.footer": "Invoice ini dibuat otomatis oleh sistem Booking VIP. Simpan sebagai PDF lewat tombol cetak di halaman.",
+  "invoice.footer": "Invoice ini dibuat otomatis oleh sistem BALI FAST TRIP. Simpan sebagai PDF lewat tombol cetak di halaman.",
 
   // Account — payments panel
   "payments.title": "Metode Pembayaran",
@@ -1114,7 +1114,7 @@ export const id: Record<DictKey, string> = {
   "payments.otherTitle": "Metode pembayaran lain",
   "payments.xenditDesc": "Kartu kredit/debit. Diproses otomatis lewat Xendit Payment Gateway.",
   "payments.active": "Aktif",
-  "payments.paypalDesc": "Bayar lewat akun PayPal resmi Booking VIP.",
+  "payments.paypalDesc": "Bayar lewat akun PayPal resmi BALI FAST TRIP.",
   "payments.contact": "Hubungi",
   "payments.soon": "Segera",
 
@@ -1169,7 +1169,7 @@ export const id: Record<DictKey, string> = {
 
   // Account — help page
   "help.title": "Bantuan",
-  "help.subtitle": "Pusat bantuan customer service Booking VIP.",
+  "help.subtitle": "Pusat bantuan customer service BALI FAST TRIP.",
   "help.soonTitle": "Pusat bantuan segera hadir",
   "help.soonBody": "Tim kami sedang menyiapkan pusat bantuan lengkap — FAQ, panduan pemesanan, dan kontak WhatsApp kami.",
   "help.backToHub": "Kembali ke pusat akun",
@@ -1195,7 +1195,7 @@ export const id: Record<DictKey, string> = {
   "auth.login.submitting": "Memproses…",
   "auth.login.or": "Atau",
   "auth.login.google": "Lanjutkan dengan Google",
-  "auth.login.termsNotice": "Dengan melanjutkan, kamu menyetujui Syarat & Ketentuan dan Kebijakan Privasi Booking VIP.",
+  "auth.login.termsNotice": "Dengan melanjutkan, kamu menyetujui Syarat & Ketentuan dan Kebijakan Privasi BALI FAST TRIP.",
 
   // Auth — register page
   "auth.register.title": "Buat akun kamu",
@@ -1211,12 +1211,12 @@ export const id: Record<DictKey, string> = {
   "auth.register.passwordPlaceholder": "Minimal 8 karakter",
   "auth.register.confirmLabel": "Ulangi password",
   "auth.register.confirmPlaceholder": "••••••••",
-  "auth.register.termsAgree": "Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi Booking VIP.",
+  "auth.register.termsAgree": "Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi BALI FAST TRIP.",
   "auth.register.submit": "Daftar",
   "auth.register.submitting": "Membuat akun…",
   "auth.register.or": "Atau",
   "auth.register.google": "Lanjutkan dengan Google",
-  "auth.register.termsNotice": "Dengan melanjutkan, kamu menyetujui Syarat & Ketentuan dan Kebijakan Privasi Booking VIP.",
+  "auth.register.termsNotice": "Dengan melanjutkan, kamu menyetujui Syarat & Ketentuan dan Kebijakan Privasi BALI FAST TRIP.",
 
   // Auth — shared notices (login page server-rendered)
   "auth.notice.admin": "Akun ini terdaftar sebagai admin. Silakan masuk lewat halaman admin.",

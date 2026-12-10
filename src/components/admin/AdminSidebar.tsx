@@ -236,7 +236,7 @@ export default function AdminSidebar() {
     <aside className="hidden h-full w-[240px] shrink-0 flex-col border-r border-[var(--admin-line)] bg-white md:flex">
       <div className="shrink-0 px-6 py-5">
         <Link href="/admin" className="block">
-          <span className="text-[13px] font-semibold tracking-[-0.01em]">Booking VIP</span>
+          <span className="text-[13px] font-semibold tracking-[-0.01em]">BALI FAST TRIP</span>
           <span className="mt-0.5 block text-[11px] uppercase tracking-[0.08em] text-[var(--admin-muted)]">
             Admin
           </span>

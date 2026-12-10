@@ -22,7 +22,7 @@ type TourBookingParams = {
 };
 
 export const metadata: Metadata = {
-  title: "Detail Tour Package · Booking VIP",
+  title: "Detail Tour Package · BALI FAST TRIP",
   description: "Isi detail perjalanan untuk pesanan tour package kamu.",
 };
 

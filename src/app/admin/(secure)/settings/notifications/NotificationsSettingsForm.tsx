@@ -465,7 +465,7 @@ export default function NotificationsSettingsForm() {
               value={values.smtp.fromName}
               onChange={(e) => setSmtp("fromName", e.target.value)}
               disabled={smtpOff}
-              placeholder="Booking VIP"
+              placeholder="BALI FAST TRIP"
               className={`${adminClass.input} mt-1.5`}
             />
           </label>

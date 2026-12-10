@@ -9,7 +9,7 @@ import TransportFleetClient, {
 } from "@/components/transport/TransportFleetClient";
 
 export const metadata: Metadata = {
-  title: "Armada · Booking VIP",
+  title: "Armada · BALI FAST TRIP",
   description: "Daftar mobil yang bisa disewa beserta harganya.",
 };
 

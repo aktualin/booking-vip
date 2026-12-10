@@ -16,9 +16,9 @@ export const SETTING_KEY = "branding";
 /** The built-in identity used while the setting is empty. */
 export const DEFAULT_BRAND = {
   /** The two wordmark halves rendered around the accent dot. */
-  nameStart: "Our",
-  nameEnd: "Vacation",
-  tagline: "Airport Transfer & Travel Services",
+  nameStart: "BALI",
+  nameEnd: "FAST TRIP",
+  tagline: "Airport Fast Track",
 } as const;
 
 export type BrandInfo = {

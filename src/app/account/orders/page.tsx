@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import OrdersPanel from "@/components/account/OrdersPanel";
 
 export const metadata: Metadata = {
-  title: "Pesanan · Booking VIP",
-  description: "Riwayat pesanan dan invoice Booking VIP.",
+  title: "Pesanan · BALI FAST TRIP",
+  description: "Riwayat pesanan dan invoice BALI FAST TRIP.",
 };
 
 /** The order history page of the account area. */

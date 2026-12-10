@@ -12,7 +12,7 @@ import { getEvoaHowItWorks } from "@/lib/evoa";
 import { getUserSession } from "@/lib/user/session";
 
 export const metadata: Metadata = {
-  title: "Pengajuan e-VOA · Booking VIP",
+  title: "Pengajuan e-VOA · BALI FAST TRIP",
   description:
     "Ajukan e-VOA lewat kami — kami tangani pengajuannya, kamu tinggal menunggu.",
 };

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/layout/Logo";
 import FooterNav from "@/components/sections/FooterNav";
@@ -33,15 +34,13 @@ export default async function Footer() {
   return (
     <footer className="bg-[#0b1b2b] text-white/80">
       <Container className="py-12">
-        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr_auto]">
           {/* Company identity */}
           <div>
             <Logo />
-            {site.companyName ? (
-              <p className="mt-4 text-sm font-semibold text-white">
-                {site.companyName}
-              </p>
-            ) : null}
+            <p className="mt-4 text-sm font-semibold text-white">
+              {site.companyName || "PT BALI FAST TRIP"}
+            </p>
             {site.address ? (
               <address className="mt-1.5 max-w-sm text-sm not-italic leading-relaxed text-white/60">
                 {site.address}
@@ -68,6 +67,20 @@ export default async function Footer() {
 
           {/* Services + Legal columns (locale-aware, client) */}
           <FooterNav />
+
+          {/* Brand lockup on the right */}
+          <div className="justify-self-start text-left md:justify-self-end md:text-right">
+            <Image
+              src="/brand/logo-lockup.png"
+              alt="BALI FAST TRIP — Airport Fast Track"
+              width={1383}
+              height={1117}
+              className="h-28 w-auto max-w-none"
+            />
+            <p className="mt-3 text-sm font-semibold tracking-wide text-white">
+              PT BALI FAST TRIP
+            </p>
+          </div>
         </div>
 
         <p className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/50">

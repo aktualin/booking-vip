@@ -15,7 +15,7 @@ import {
 } from "@/components/account/OrderTrackingParts";
 
 export const metadata: Metadata = {
-  title: "Lacak Pesanan · Booking VIP",
+  title: "Lacak Pesanan · BALI FAST TRIP",
   description: "Lacak status pengurusan dokumen dan layanan Airport VIP.",
 };
 

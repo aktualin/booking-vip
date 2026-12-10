@@ -10,7 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Coins,
   Fuel,
   Luggage,
   MessageCircle,
@@ -70,34 +69,17 @@ function SpecIcon({ specKey }: { specKey: string }) {
  */
 export default function TransportDetailClient({
   detail,
-  search,
 }: {
   detail: TransportDetailDTO;
   search: TransportDetailSearch;
 }) {
-  const { formatMoney, lang, t } = useLocale();
+  const { formatMoney, t } = useLocale();
 
-  const days = Math.max(1, Number(search.totalDays ?? "1") || 1);
   const [selectedId, setSelectedId] = useState<string>(
     detail.packages[0]?.id ?? "",
   );
   const selected =
     detail.packages.find((pkg) => pkg.id === selectedId) ?? detail.packages[0];
-
-  const totalUsdCents = (selected?.unitUsdCents ?? 0) * days;
-  const points = Math.max(0, Math.floor(totalUsdCents / 100));
-
-  /** The wizard link — carries the selected package and the search context. */
-  const bookingHref = useMemo(() => {
-    if (!selected) return "#";
-    const params = new URLSearchParams();
-    params.set("pkg", selected.id);
-    if (search.date) params.set("date", search.date);
-    if (search.time) params.set("time", search.time);
-    params.set("days", String(days));
-    params.set("driverOption", search.driverOption ?? detail.driverOption);
-    return `/booking/${detail.slug}?${params.toString()}`;
-  }, [selected, search, days, detail.slug, detail.driverOption]);
 
   // DOMPurify needs a DOM, so sanitizing during SSR throws and forces a
   // client-render fallback. Render a tag-stripped plain-text version on the
@@ -115,7 +97,7 @@ export default function TransportDetailClient({
   const withDriver = detail.driverOption !== "without_driver";
 
   return (
-    <div className="pb-36 lg:pb-28">
+    <div>
       <Container className="space-y-10 py-6 md:py-8">
         {/* Photo carousel */}
         <PhotoCarousel photos={detail.photos} title={detail.title} tone={detail.tone} />
@@ -249,36 +231,6 @@ export default function TransportDetailClient({
         />
       </Container>
 
-      {/* Sticky total bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
-        <Container className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-[20px] font-extrabold tracking-[-0.01em] text-danger">
-              {formatMoney(totalUsdCents / 100)}
-            </p>
-            <p className="mt-0.5 inline-flex items-center gap-1.5 text-[12px] text-muted">
-              <Coins width={14} height={14} className="text-brand" />
-              {t("transport.earnPoints", { n: points.toLocaleString(lang === "id" ? "id-ID" : "en-US") })}
-            </p>
-          </div>
-          {detail.availableStock <= 0 ? (
-            <button
-              type="button"
-              disabled
-              className="inline-flex h-12 cursor-not-allowed items-center justify-center rounded-xl bg-line px-8 text-[14px] font-semibold text-muted opacity-60"
-            >
-              {t("transport.soldOut")}
-            </button>
-          ) : (
-            <Link
-              href={bookingHref}
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-brand px-8 text-[14px] font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
-              {t("transport.continueToBooking")}
-            </Link>
-          )}
-        </Container>
-      </div>
     </div>
   );
 }

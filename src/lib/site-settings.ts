@@ -9,12 +9,12 @@ import { db } from "@/prisma/db";
  * links and the legal documents without a deploy:
  *
  *   {
- *     "companyName": "PT Bali VIP Fasttrack",
+ *     "companyName": "PT BALI FAST TRIP",
  *     "address": "Jl. …, Denpasar, Bali",
  *     "instagram": "https://instagram.com/…",
  *     "whatsapp": "62812…",
  *     "facebook": "https://facebook.com/…",
- *     "copyrightText": "© {year} PT Bali VIP Fasttrack. All rights reserved.",
+ *     "copyrightText": "© {year} PT BALI FAST TRIP. All rights reserved.",
  *     "termsHtml": "<h2>…</h2>",
  *     "privacyHtml": "<h2>…</h2>"
  *   }
@@ -46,7 +46,7 @@ export type SiteInfoDTO = {
 
 /** The configuration used when nothing has been saved yet. */
 export const DEFAULT_SITE_INFO: SiteInfoDTO = {
-  companyName: "",
+  companyName: "PT BALI FAST TRIP",
   address: "",
   instagram: "",
   whatsapp: "",
@@ -61,6 +61,13 @@ function readString(value: unknown, fallback: string): string {
   return typeof value === "string" ? value : fallback;
 }
 
+/** Migrate stored brand copy to the current brand name. */
+function normaliseBrandText(text: string): string {
+  return text
+    .replace(/\bBali VIP Fasttrack\b/g, "PT BALI FAST TRIP")
+    .replace(/\bBooking VIP\b/g, "BALI FAST TRIP");
+}
+
 /** Normalise a raw JSON value into the site-info configuration. */
 export function parseSiteInfo(raw: unknown): SiteInfoDTO {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
@@ -73,12 +80,16 @@ export function parseSiteInfo(raw: unknown): SiteInfoDTO {
     : value) as Record<string, unknown>;
 
   return {
-    companyName: readString(value.companyName, DEFAULT_SITE_INFO.companyName).trim(),
+    companyName: normaliseBrandText(
+      readString(value.companyName, DEFAULT_SITE_INFO.companyName).trim(),
+    ),
     address: readString(value.address, DEFAULT_SITE_INFO.address).trim(),
     instagram: readString(social.instagram ?? value.instagram, "").trim(),
     whatsapp: readString(social.whatsapp ?? value.whatsapp, "").trim(),
     facebook: readString(social.facebook ?? value.facebook, "").trim(),
-    copyrightText: readString(value.copyrightText, DEFAULT_SITE_INFO.copyrightText).trim(),
+    copyrightText: normaliseBrandText(
+      readString(value.copyrightText, DEFAULT_SITE_INFO.copyrightText).trim(),
+    ),
     termsHtml: readString(value.termsHtml, ""),
     privacyHtml: readString(value.privacyHtml, ""),
   };
@@ -182,7 +193,7 @@ export function renderCopyright(
   companyName: string,
   now: Date = new Date(),
 ): string {
-  const company = companyName.trim() || "Bali VIP Fasttrack";
+  const company = companyName.trim() || "PT BALI FAST TRIP";
   const template = text.trim() || DEFAULT_SITE_INFO.copyrightText;
 
   return template

@@ -104,7 +104,7 @@ function buildMessage(summary: BookingConfirmationSummary): string {
   lines.push("");
   lines.push(`E-voucher (tunjukkan saat penjemputan): ${summary.voucherUrl}`);
   lines.push("");
-  lines.push("Terima kasih sudah memesan bersama Booking VIP. Sampai jumpa di lokasi! 🌴");
+  lines.push("Terima kasih sudah memesan bersama BALI FAST TRIP. Sampai jumpa di lokasi! 🌴");
   return lines.join("\n");
 }
 

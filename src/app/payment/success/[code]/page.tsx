@@ -8,7 +8,7 @@ import { getBranding } from "@/lib/branding";
 import PaymentSuccess from "@/components/payment/PaymentSuccess";
 
 export const metadata: Metadata = {
-  title: "Pembayaran Berhasil · Booking VIP",
+  title: "Pembayaran Berhasil · BALI FAST TRIP",
   description: "Pesanan kamu sudah dikonfirmasi.",
   robots: { index: false, follow: false },
 };

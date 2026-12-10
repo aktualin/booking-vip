@@ -11,7 +11,7 @@ import { showAdminToast } from "@/components/admin/toast";
 /**
  * The admin form of the brand identity shown on the documents
  * (invoice, payment success, rental agreement). Empty values fall back to
- * the built-in "Our•Vacation" wordmark.
+ * the built-in "BALI FAST TRIP" wordmark.
  */
 export default function BrandingSettingsForm() {
   const [appName, setAppName] = useState("");
@@ -56,7 +56,7 @@ export default function BrandingSettingsForm() {
             value={appName}
             disabled={!loaded}
             onChange={(e) => setAppName(e.target.value)}
-            placeholder="OurVacation (default)"
+            placeholder="BALI FAST TRIP (default)"
           />
         </label>
         <label className="block">
@@ -66,7 +66,7 @@ export default function BrandingSettingsForm() {
             value={tagline}
             disabled={!loaded}
             onChange={(e) => setTagline(e.target.value)}
-            placeholder="Airport Transfer & Travel Services (default)"
+            placeholder="Airport Fast Track (default)"
           />
         </label>
 

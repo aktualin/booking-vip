@@ -86,7 +86,7 @@ export default function InvoiceSheet({
       <header className="flex flex-col items-center border-b border-line pb-6 text-center">
         <BrandWordmark brand={brand ?? { appName: null, tagline: null }} dark />
         <p className="mt-1 text-[12px] text-muted">
-          {brand?.tagline ?? "Airport Transfer & Travel Services"}
+          {brand?.tagline ?? "Airport Fast Track"}
         </p>
         <h1 className="mt-4 text-[15px] font-bold tracking-[-0.01em] text-ink">
           {t("invoice.receipt")}
@@ -121,11 +121,11 @@ export default function InvoiceSheet({
           <p className="text-[12px] text-muted">
             <span className="font-bold text-ink">{t("invoice.seller")}:</span>{" "}
             <span className="font-medium text-ink">
-              {brand?.appName ?? "OurVacation"}
+              {brand?.appName ?? "BALI FAST TRIP"}
             </span>
           </p>
           <p className="mt-2 text-[12px] leading-relaxed text-muted">
-            {brand?.tagline ?? "Airport Transfer & Travel Services"}
+            {brand?.tagline ?? "Airport Fast Track"}
           </p>
         </div>
       </section>

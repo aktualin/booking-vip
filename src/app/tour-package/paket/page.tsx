@@ -11,7 +11,7 @@ import TourPackageListClient, {
 import { getTourPackageGroups } from "@/app/actions/catalog";
 
 export const metadata: Metadata = {
-  title: "Paket Tour · Booking VIP",
+  title: "Paket Tour · BALI FAST TRIP",
   description: "Daftar paket tour yang bisa dipesan beserta harganya.",
 };
 

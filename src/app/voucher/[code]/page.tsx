@@ -8,8 +8,8 @@ import Container from "@/components/ui/Container";
 import TourVoucherClient from "@/components/voucher/TourVoucherClient";
 
 export const metadata: Metadata = {
-  title: "E-Voucher Tur · Booking VIP",
-  description: "E-voucher pesanan tur Booking VIP kamu.",
+  title: "E-Voucher Tur · BALI FAST TRIP",
+  description: "E-voucher pesanan tur BALI FAST TRIP kamu.",
   robots: { index: false, follow: false },
 };
 

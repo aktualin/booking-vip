@@ -26,7 +26,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** The Booking VIP plane mark — icon only, no wordmark. */
+/** The BALI FAST TRIP plane mark — icon only, no wordmark. */
 function PlaneMark() {
   return (
     <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">

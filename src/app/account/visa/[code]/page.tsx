@@ -10,7 +10,7 @@ import {
 import { getEvoaTracking } from "@/app/actions/evoa-tracking";
 
 export const metadata: Metadata = {
-  title: "Lacak e-VOA · Booking VIP",
+  title: "Lacak e-VOA · BALI FAST TRIP",
   description: "Pantau status pengajuan e-VOA kamu — dokumen, revisi, dan visa terbit.",
 };
 

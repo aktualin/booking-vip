@@ -7,8 +7,8 @@ import Container from "@/components/ui/Container";
 import VerifyEmailClient from "@/components/account/VerifyEmailClient";
 
 export const metadata: Metadata = {
-  title: "Verifikasi Email · Booking VIP",
-  description: "Selesaikan verifikasi email akun Booking VIP kamu.",
+  title: "Verifikasi Email · BALI FAST TRIP",
+  description: "Selesaikan verifikasi email akun BALI FAST TRIP kamu.",
   robots: { index: false, follow: false },
 };
 

@@ -8,7 +8,7 @@ import BackToHomeLink from "@/components/sections/BackToHomeLink";
 import TransportTermsClient from "@/components/transport/TransportTermsClient";
 
 export const metadata: Metadata = {
-  title: "Syarat & Ketentuan Sewa Mobil · Booking VIP",
+  title: "Syarat & Ketentuan Sewa Mobil · BALI FAST TRIP",
 };
 
 /** The rental terms & conditions page. */

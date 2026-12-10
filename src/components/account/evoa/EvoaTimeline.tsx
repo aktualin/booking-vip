@@ -39,7 +39,7 @@ export default function EvoaTimeline({
 
   const actorLabel = (actor: string) => {
     if (actor === "customer") return pick(lang, "Kamu", "You");
-    if (actor === "admin") return pick(lang, "Tim Booking VIP", "Booking VIP team");
+    if (actor === "admin") return pick(lang, "Tim BALI FAST TRIP", "BALI FAST TRIP team");
     return pick(lang, "Sistem", "System");
   };
 

@@ -19,7 +19,7 @@ type TransportBookingParams = {
 };
 
 export const metadata: Metadata = {
-  title: "Detail Transport · Booking VIP",
+  title: "Detail Transport · BALI FAST TRIP",
   description: "Isi detail perjalanan untuk pesanan transport kamu.",
 };
 

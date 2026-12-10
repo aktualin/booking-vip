@@ -7,8 +7,8 @@ import { getUserSession } from "@/lib/user/session";
 import RegisterForm from "./RegisterForm";
 
 export const metadata: Metadata = {
-  title: "Daftar · Booking VIP",
-  description: "Buat akun Booking VIP kamu.",
+  title: "Daftar · BALI FAST TRIP",
+  description: "Buat akun BALI FAST TRIP kamu.",
 };
 
 /**

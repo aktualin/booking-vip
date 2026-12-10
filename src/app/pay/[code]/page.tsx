@@ -7,8 +7,8 @@ import Container from "@/components/ui/Container";
 import PaymentPageClient from "@/components/payment/PaymentPageClient";
 
 export const metadata: Metadata = {
-  title: "Pembayaran · Booking VIP",
-  description: "Selesaikan pembayaran pesanan Booking VIP kamu.",
+  title: "Pembayaran · BALI FAST TRIP",
+  description: "Selesaikan pembayaran pesanan BALI FAST TRIP kamu.",
   robots: { index: false, follow: false },
 };
 

@@ -400,8 +400,8 @@ export async function testSmtp(c: SmtpConfig): Promise<TestResult> {
     await buildTransport(c).sendMail({
       from,
       to: c.recipients.join(", "),
-      subject: "[Booking VIP] Uji notifikasi order",
-      text: "Ini adalah pesan uji dari pengaturan Notifikasi Order Booking VIP. Jika Anda menerima email ini, konfigurasi SMTP sudah benar.",
+      subject: "[BALI FAST TRIP] Uji notifikasi order",
+      text: "Ini adalah pesan uji dari pengaturan Notifikasi Order BALI FAST TRIP. Jika Anda menerima email ini, konfigurasi SMTP sudah benar.",
     });
     return { ok: true };
   } catch (error) {
@@ -423,7 +423,7 @@ export async function testTelegram(c: TelegramConfig): Promise<TestResult> {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: chatId,
-            text: "✅ Uji notifikasi order Booking VIP berhasil. Konfigurasi Telegram sudah benar.",
+            text: "✅ Uji notifikasi order BALI FAST TRIP berhasil. Konfigurasi Telegram sudah benar.",
             disable_web_page_preview: true,
           }),
           cache: "no-store",
@@ -543,7 +543,7 @@ export async function buildAdminOrderSummary(bookingId: string): Promise<AdminOr
   const serviceAtIso = new Date(booking.serviceAt).toISOString();
   return {
     code: booking.code,
-    serviceLabel: items[0]?.label ?? (orderType === "evoa" ? "e-VOA" : "Pesanan Booking VIP"),
+    serviceLabel: items[0]?.label ?? (orderType === "evoa" ? "e-VOA" : "Pesanan BALI FAST TRIP"),
     orderType,
     totalUsdCents: booking.totalUsdCents,
     invoiceNumber: booking.invoiceNumber ?? null,
@@ -559,7 +559,7 @@ export async function buildAdminOrderSummary(bookingId: string): Promise<AdminOr
 }
 
 function buildSubject(s: AdminOrderSummary): string {
-  return `[Booking VIP] Order dibayar — ${s.code}`;
+  return `[BALI FAST TRIP] Order dibayar — ${s.code}`;
 }
 
 function buildPlainText(s: AdminOrderSummary): string {

@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Kebijakan Privasi",
   description:
-    "Kebijakan Privasi Bali VIP Fasttrack: bagaimana kami mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat memesan layanan fast track, e-VOA, transport, dan tour.",
+    "Kebijakan Privasi BALI FAST TRIP: bagaimana kami mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat memesan layanan fast track, e-VOA, transport, dan tour.",
   path: "/privacy",
   noIndex: false,
 });

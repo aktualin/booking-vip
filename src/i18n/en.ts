@@ -1,7 +1,7 @@
 export const en = {
   // Header / utility bar
   "header.signIn": "Sign in",
-  "header.ourVacationHome": "Our Vacation home",
+  "header.ourVacationHome": "BALI FAST TRIP home",
 
   // Locale menu
   "locale.language": "Language",
@@ -17,7 +17,7 @@ export const en = {
   // Hero
   "hero.heading1": "Hey there, ",
   "hero.heading2": "travelling in style?",
-  "hero.subtitle": "Booking VIP — fast track immigration & document handling at Indonesian airports.",
+  "hero.subtitle": "BALI FAST TRIP — fast track immigration & document handling at Indonesian airports.",
   "hero.search": "Let's Search",
   "hero.resume": "Last searched: ",
   "hero.resumeDevice": "— on this device",
@@ -92,7 +92,7 @@ export const en = {
   "footer.secure": "Secure your transaction",
   "footer.awards": "Awards",
   "footer.followUs": "Follow us",
-  "footer.copyright": "© 2026 Bali VIP Fasttrack",
+  "footer.copyright": "© 2026 BALI FAST TRIP",
 
   // Bottom tab bar
   "tabBar.home": "Home",
@@ -387,7 +387,7 @@ export const en = {
   "banner.evoaTitle": "Apply for your eVOA online in minutes",
   "banner.evoaSubtitle": "No embassy visit — get approved and receive it by email",
   "banner.evoaCta": "Apply now",
-  "banner.corporateTitle": "Booking VIP for Corporate",
+  "banner.corporateTitle": "BALI FAST TRIP for Corporate",
   "banner.corporateSubtitle": "VIP travel management for your executives and guests",
   "banner.corporateCta": "Learn more",
 
@@ -586,7 +586,7 @@ export const en = {
   "transport.continueToBooking": "Continue to Booking Form",
   "transport.backToVehicle": "Back to vehicle",
   "transport.termsHeading": "Car Rental Terms & Conditions",
-  "transport.termsIntro": "The rules below apply to every car rental booked through Booking VIP.",
+  "transport.termsIntro": "The rules below apply to every car rental booked through BALI FAST TRIP.",
   "transport.terms1Title": "1. Rental duration",
   "transport.terms1Body": "One rental day counts as 12 hours of usage (until 23:59 when the rental starts after 12:00). Overtime is billed per extra hour at the rate shown on the package.",
   "transport.terms2Title": "2. Confirmation & payment",
@@ -1086,7 +1086,7 @@ export const en = {
   "invoice.charged": "Charged: {amount}",
   "invoice.unpaid": "Waiting for payment",
   "invoice.unpaidNote": "This invoice becomes proof of payment once the transaction is complete.",
-  "invoice.footer": "This invoice was generated automatically by the Booking VIP system. Save it as a PDF using the print button on the page.",
+  "invoice.footer": "This invoice was generated automatically by the BALI FAST TRIP system. Save it as a PDF using the print button on the page.",
 
   // Account — payments panel
   "payments.title": "Payment Methods",
@@ -1111,7 +1111,7 @@ export const en = {
   "payments.otherTitle": "Other payment methods",
   "payments.xenditDesc": "Credit/debit cards. Processed automatically via the Xendit Payment Gateway.",
   "payments.active": "Active",
-  "payments.paypalDesc": "Pay via the official Booking VIP PayPal account.",
+  "payments.paypalDesc": "Pay via the official BALI FAST TRIP PayPal account.",
   "payments.contact": "Contact",
   "payments.soon": "Soon",
 
@@ -1166,7 +1166,7 @@ export const en = {
 
   // Account — help page
   "help.title": "Help",
-  "help.subtitle": "Booking VIP customer service help centre.",
+  "help.subtitle": "BALI FAST TRIP customer service help centre.",
   "help.soonTitle": "Help centre coming soon",
   "help.soonBody": "Our team is preparing a complete help centre — FAQ, booking guides and our WhatsApp contact.",
   "help.backToHub": "Back to account hub",
@@ -1192,7 +1192,7 @@ export const en = {
   "auth.login.submitting": "Processing…",
   "auth.login.or": "Or",
   "auth.login.google": "Continue with Google",
-  "auth.login.termsNotice": "By continuing, you agree to Booking VIP's Terms & Conditions and Privacy Policy.",
+  "auth.login.termsNotice": "By continuing, you agree to BALI FAST TRIP's Terms & Conditions and Privacy Policy.",
 
   // Auth — register page
   "auth.register.title": "Create your account",
@@ -1208,12 +1208,12 @@ export const en = {
   "auth.register.passwordPlaceholder": "At least 8 characters",
   "auth.register.confirmLabel": "Confirm password",
   "auth.register.confirmPlaceholder": "••••••••",
-  "auth.register.termsAgree": "I agree to Booking VIP's Terms & Conditions and Privacy Policy.",
+  "auth.register.termsAgree": "I agree to BALI FAST TRIP's Terms & Conditions and Privacy Policy.",
   "auth.register.submit": "Register",
   "auth.register.submitting": "Creating account…",
   "auth.register.or": "Or",
   "auth.register.google": "Continue with Google",
-  "auth.register.termsNotice": "By continuing, you agree to Booking VIP's Terms & Conditions and Privacy Policy.",
+  "auth.register.termsNotice": "By continuing, you agree to BALI FAST TRIP's Terms & Conditions and Privacy Policy.",
 
   // Auth — shared notices (login page server-rendered)
   "auth.notice.admin": "This account is registered as admin. Please sign in via the admin page.",

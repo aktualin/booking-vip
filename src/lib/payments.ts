@@ -306,7 +306,7 @@ export async function startPayment(params: {
     const payment: PayPalGatewayPayment = await createOrder({
       invoiceId: invoiceNumber,
       customId: booking.id,
-      description: `Booking VIP ${booking.code}`,
+      description: `BALI FAST TRIP ${booking.code}`,
       amountUsdCents,
       payerEmail: email,
       payerFirstName: contact.firstName,
@@ -375,7 +375,7 @@ export async function startPayment(params: {
     payerLastName: contact.lastName,
     payerPhone: e164Phone(contact.phoneCountryCode ?? "", contact.phone ?? ""),
     customerReferenceId: booking.id,
-    description: `Booking VIP ${booking.code}`,
+    description: `BALI FAST TRIP ${booking.code}`,
     successRedirectUrl: successUrl(booking.code),
     failureRedirectUrl: failureUrl(booking.code),
   });
@@ -617,7 +617,7 @@ async function chargeWithToken(params: {
       referenceId: invoiceNumber,
       paymentTokenId: tokenId,
       amountIdr,
-      description: `Booking VIP ${booking.code}`,
+      description: `BALI FAST TRIP ${booking.code}`,
       successReturnUrl: successUrl(booking.code),
       failureReturnUrl: failureUrl(booking.code),
     });
@@ -940,7 +940,7 @@ async function notifyBookingConfirmed(bookingId: string): Promise<void> {
 
     await sendBookingConfirmation({
       code: booking.code,
-      tourTitle: item?.label ?? "Pesanan Booking VIP",
+      tourTitle: item?.label ?? "Pesanan BALI FAST TRIP",
       packageLabel: item?.packageLabel ?? null,
       serviceAt: new Date(booking.serviceAt).toISOString(),
       departureStartTime,

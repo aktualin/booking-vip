@@ -25,7 +25,7 @@ function previewCopyright(text: string, company: string): string {
   const template = text.trim() || "© {year} {company}. All rights reserved.";
   return template
     .replace(/\{year\}/gi, String(new Date().getFullYear()))
-    .replace(/\{company\}/gi, company.trim() || "Bali VIP Fasttrack");
+    .replace(/\{company\}/gi, company.trim() || "BALI FAST TRIP");
 }
 
 export default function SiteInfoForm() {
@@ -113,7 +113,7 @@ export default function SiteInfoForm() {
               type="text"
               value={values.companyName}
               onChange={(e) => set("companyName", e.target.value)}
-              placeholder="PT Bali VIP Fasttrack"
+              placeholder="PT BALI FAST TRIP"
               className={`${adminClass.input} mt-1.5`}
             />
           </label>

@@ -433,8 +433,8 @@ export default function TourVoucherClient({
           </p>
           <p className="mt-1">
             {L(
-              "Butuh bantuan? Hubungi customer service Booking VIP melalui halaman kontak di situs kami.",
-              "Need help? Reach Booking VIP customer service via the contact page on our site.",
+              "Butuh bantuan? Hubungi customer service BALI FAST TRIP melalui halaman kontak di situs kami.",
+              "Need help? Reach BALI FAST TRIP customer service via the contact page on our site.",
             )}
           </p>
         </div>

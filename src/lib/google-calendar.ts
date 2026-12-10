@@ -204,7 +204,7 @@ function buildOrderEvent(
     .join("\n");
 
   return {
-    summary: `[Booking VIP] ${s.code} — ${s.serviceLabel}`,
+    summary: `[BALI FAST TRIP] ${s.code} — ${s.serviceLabel}`,
     description,
     ...(s.location ? { location: s.location } : {}),
     start: { dateTime: start.toISOString(), timeZone: EVENT_TIMEZONE },
@@ -268,9 +268,9 @@ export async function testGoogleCalendar(c: GoogleCalendarConfig): Promise<TestR
     const start = new Date(Date.now() + 10 * 60_000);
     const end = new Date(start.getTime() + 30 * 60_000);
     const id = await insertEvent(c, {
-      summary: "[Booking VIP] Uji integrasi Google Calendar",
+      summary: "[BALI FAST TRIP] Uji integrasi Google Calendar",
       description:
-        "Ini adalah event uji dari pengaturan Notifikasi Order Booking VIP. Jika Anda melihat event ini, integrasi Google Calendar sudah benar.",
+        "Ini adalah event uji dari pengaturan Notifikasi Order BALI FAST TRIP. Jika Anda melihat event ini, integrasi Google Calendar sudah benar.",
       start: { dateTime: start.toISOString(), timeZone: EVENT_TIMEZONE },
       end: { dateTime: end.toISOString(), timeZone: EVENT_TIMEZONE },
       ...(c.attendees.length > 0

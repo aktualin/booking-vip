@@ -67,7 +67,7 @@ export async function notifyEvoaStatusChange(
       `Pengajuan e-VOA *${order.code}* diperbarui: *${label}*. ✅\n` +
       (note ? `${note}\n` : "") +
       `\nLacak pengajuan: ${appUrl()}/account/visa/${order.code}\n\n` +
-      `Tim Booking VIP`;
+      `Tim BALI FAST TRIP`;
 
     const sid = process.env.TWILIO_ACCOUNT_SID!.trim();
     const token = process.env.TWILIO_AUTH_TOKEN!.trim();

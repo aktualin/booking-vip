@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import Container from "@/components/ui/Container";
 import Badge from "@/components/ui/Badge";
 import TabPills from "@/components/ui/TabPills";
@@ -24,7 +24,6 @@ import TourDepartureCalendar from "@/components/tour/TourDepartureCalendar";
 export default function TourDetailClient() {
   const params = useParams();
   const slug = params.slug as string;
-  const searchParams = useSearchParams();
   const { t, lang, formatMoney } = useLocale();
 
   const [product, setProduct] = useState<ProductDetailDTO | null>(null);
@@ -59,21 +58,6 @@ export default function TourDetailClient() {
     }
     return { usd: pkg.unitUsd ?? pkg.adultUsd ?? 0, label: t("tour.perUnit") };
   };
-
-  /** The CTA — the map step keeps the package and the search context. */
-  const ctaHref = useMemo(() => {
-    if (!product || !selected) return "/tour-package/search";
-    const query = new URLSearchParams();
-    query.set("package", `${product.slug}::${selected.id}`);
-    const date = searchParams?.get("date");
-    if (date) query.set("date", date);
-    query.set("adults", searchParams?.get("adults") ?? "2");
-    query.set("children", searchParams?.get("children") ?? "0");
-    query.set("infants", searchParams?.get("infants") ?? "0");
-    const kind = searchParams?.get("kind");
-    if (kind) query.set("kind", kind);
-    return `/tour-package/search?${query.toString()}`;
-  }, [product, selected, searchParams]);
 
   if (loading) {
     return (
@@ -397,12 +381,6 @@ export default function TourDetailClient() {
                   </span>
                 </p>
               ) : null}
-              <Link
-                href={ctaHref}
-                className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-[14px] font-semibold text-white transition-opacity hover:bg-brand-dark"
-              >
-                {t("tour.bookCta")}
-              </Link>
               <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
                 {product.tourKind === "join_in" ? t("tour.joinInHint") : t("tour.privateHint")}
               </p>

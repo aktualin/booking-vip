@@ -7,7 +7,7 @@ import Container from "@/components/ui/Container";
 import TourPackageSearchClient from "@/components/tour/TourPackageSearchClient";
 
 export const metadata: Metadata = {
-  title: "Cari Tour Package · Booking VIP",
+  title: "Cari Tour Package · BALI FAST TRIP",
   description: "Pilih titik berangkat dan tujuan untuk tour package kamu.",
 };
 

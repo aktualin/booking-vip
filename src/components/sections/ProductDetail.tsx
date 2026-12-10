@@ -9,7 +9,6 @@ import TabPills from "@/components/ui/TabPills";
 import Thumb from "@/components/ui/Thumb";
 import type { ProductDetailDTO } from "@/types";
 import { getProduct } from "@/app/actions/catalog";
-import BookingBox from "@/components/booking/BookingBox";
 import { pickLang } from "@/lib/content";
 import { SERVICE_SLUG_KEYS } from "@/lib/serviceLabels";
 import { useLocale } from "@/components/providers/LocaleProvider";
@@ -123,8 +122,8 @@ export default function ProductDetail({ lineSlug }: { lineSlug: string }) {
         <span className="text-ink">{title}</span>
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-        {/* Left column: content */}
+      <div>
+        {/* Content */}
         <div>
           {/* Title + badges */}
           <div className="mb-4">
@@ -229,10 +228,6 @@ export default function ProductDetail({ lineSlug }: { lineSlug: string }) {
           )}
         </div>
 
-        {/* Right column: booking box */}
-        <div>
-          <BookingBox product={product} />
-        </div>
       </div>
     </Container>
   );

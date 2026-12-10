@@ -6,7 +6,7 @@ import { BackToOrdersLink } from "@/components/account/OrderTrackingParts";
 import AgreementClient from "@/components/account/AgreementClient";
 
 export const metadata: Metadata = {
-  title: "Perjanjian Sewa · Booking VIP",
+  title: "Perjanjian Sewa · BALI FAST TRIP",
   robots: { index: false, follow: false },
 };
 

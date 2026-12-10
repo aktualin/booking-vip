@@ -13,8 +13,8 @@ import {
 } from "@/components/account/OrderTrackingParts";
 
 export const metadata: Metadata = {
-  title: "Invoice · Booking VIP",
-  description: "Invoice Booking VIP.",
+  title: "Invoice · BALI FAST TRIP",
+  description: "Invoice BALI FAST TRIP.",
 };
 
 /**

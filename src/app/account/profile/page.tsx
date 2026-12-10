@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ProfilePanel from "@/components/account/ProfilePanel";
 
 export const metadata: Metadata = {
-  title: "Profil Saya · Booking VIP",
+  title: "Profil Saya · BALI FAST TRIP",
   description: "Informasi akun dan pengaturan keamanan.",
 };
 

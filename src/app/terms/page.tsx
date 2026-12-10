@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Syarat & Ketentuan",
   description:
-    "Syarat dan Ketentuan layanan Bali VIP Fasttrack untuk fast track bandara, pengajuan e-VOA, sewa mobil, dan paket tour. Baca ketentuan pemesanan, pembayaran, dan pembatalan.",
+    "Syarat dan Ketentuan layanan BALI FAST TRIP untuk fast track bandara, pengajuan e-VOA, sewa mobil, dan paket tour. Baca ketentuan pemesanan, pembayaran, dan pembatalan.",
   path: "/terms",
 });
 

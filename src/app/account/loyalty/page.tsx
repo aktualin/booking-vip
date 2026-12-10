@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import LoyaltyPanel from "@/components/account/LoyaltyPanel";
 
 export const metadata: Metadata = {
-  title: "Poin & Level · Booking VIP",
-  description: "Poin dan level member Booking VIP.",
+  title: "Poin & Level · BALI FAST TRIP",
+  description: "Poin dan level member BALI FAST TRIP.",
 };
 
 /** The points & level page of the account area. */

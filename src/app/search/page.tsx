@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Pencarian",
   description:
-    "Cari layanan fast track bandara, e-VOA, transport, tour, dan promo Bali VIP Fasttrack.",
+    "Cari layanan fast track bandara, e-VOA, transport, tour, dan promo BALI FAST TRIP.",
   path: "/search",
   noIndex: true,
 });
