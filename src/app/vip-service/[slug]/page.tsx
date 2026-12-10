@@ -5,9 +5,13 @@ import Footer from "@/components/sections/Footer";
 import BottomTabBar from "@/components/sections/BottomTabBar";
 import ProductDetail from "@/components/sections/ProductDetail";
 
-export const metadata: Metadata = {
-  title: "VIP Service Details - Booking VIP",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Detail Layanan VIP",
+  description:
+    "Detail layanan Airport VIP Service Bali: fasilitas, harga, dan cara pesan fast track, meet & greet, serta lounge bandara.",
+});
 
 export default function VipServiceDetailPage() {
   return (

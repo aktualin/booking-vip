@@ -6,14 +6,22 @@ import ServiceLayout from "@/components/sections/ServiceLayout";
 import ServiceLayoutSkeleton from "@/components/sections/ServiceLayoutSkeleton";
 import { getServiceLineContent } from "@/app/actions/content";
 import { toServicePage } from "@/lib/servicePage";
-import { servicePages } from "@/data/services";
+import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
-const fallback = servicePages["evoa"];
-
-export const metadata: Metadata = {
-  title: `${fallback.title} - Booking VIP`,
-  description: fallback.intro,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "e-VOA Indonesia — Visa on Arrival Online",
+  description:
+    "Ajukan e-VOA Indonesia online dalam hitungan menit. Tanpa kunjungan kedutaan, proses cepat, dan e-VOA dikirim lewat email untuk ditunjukkan di imigrasi.",
+  path: "/evoa",
+  keywords: [
+    "evoa indonesia",
+    "e-voa bali",
+    "visa on arrival bali",
+    "pengajuan visa online indonesia",
+    "visa elektronik indonesia",
+  ],
+});
 
 /**
  * The eVOA index.
@@ -24,6 +32,17 @@ export const metadata: Metadata = {
 export default function EvoaPage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "e-VOA Indonesia (Visa on Arrival)",
+          description:
+            "Pengajuan e-VOA Indonesia online: proses cepat, tanpa kunjungan kedutaan, e-VOA dikirim lewat email.",
+          path: "/evoa",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([{ name: "eVOA", path: "/evoa" }])}
+      />
       <Suspense fallback={<ServiceLayoutSkeleton />}>
         <EvoaBody />
       </Suspense>

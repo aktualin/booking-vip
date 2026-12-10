@@ -8,11 +8,14 @@ import TransportDetailClient, {
   type TransportDetailSearch,
 } from "@/components/transport/TransportDetailClient";
 import { getTransportDetail } from "@/app/actions/transport";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Detail Mobil · Booking VIP",
-  description: "Detail kendaraan, paket sewa dan harga sebelum memesan.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Detail Sewa Mobil",
+  description:
+    "Detail kendaraan, paket sewa, dan harga sewa mobil Bali sebelum memesan. Pilih supir atau lepas kunci dengan harga transparan.",
+  keywords: ["sewa mobil bali", "rental mobil bali", "sewa mobil dengan supir"],
+});
 
 /**
  * The vehicle detail — the photo carousel, the vendor card,

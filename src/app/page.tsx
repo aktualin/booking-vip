@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { ArticleCard, PromoCard, ProductCard } from "@/components/cards";
-import BottomTabBar from "@/components/sections/BottomTabBar";
+import type { Metadata } from "next";
+import { ArticleCard, PromoCard, ProductCard } from "@/components/cards";import BottomTabBar from "@/components/sections/BottomTabBar";
 import BannerStrip from "@/components/sections/BannerStrip";
 import Footer from "@/components/sections/Footer";
 import HeroSearch from "@/components/sections/HeroSearch";
@@ -15,8 +15,14 @@ import Carousel from "@/components/ui/Carousel";
 import Header from "@/components/layout/Header";
 import { getHomeContent } from "@/app/actions/content";
 import { serviceNav } from "@/data/services";
+import { DEFAULT_TITLE } from "@/lib/seo";
 import type { CatalogDTO, CopyDTO, HomeContentDTO, SeoLinkDTO } from "@/types";
 import type { DictKey } from "@/i18n";
+
+export const metadata: Metadata = {
+  title: { absolute: DEFAULT_TITLE },
+  alternates: { canonical: "/" },
+};
 
 /** Bilingual links of a `SeoLink` group, in the shape `SeoLinkGrid` expects. */
 function seoLinksOf(links: SeoLinkDTO[], group: string) {

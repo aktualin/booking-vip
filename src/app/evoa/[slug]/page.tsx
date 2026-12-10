@@ -5,9 +5,13 @@ import Footer from "@/components/sections/Footer";
 import BottomTabBar from "@/components/sections/BottomTabBar";
 import ProductDetail from "@/components/sections/ProductDetail";
 
-export const metadata: Metadata = {
-  title: "eVOA Details - Booking VIP",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Detail e-VOA",
+  description:
+    "Detail paket e-VOA Indonesia: masa berlaku, waktu proses, dan cara pengajuan visa on arrival secara online.",
+});
 
 export default function EvoaDetailPage() {
   return (

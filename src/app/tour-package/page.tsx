@@ -8,12 +8,23 @@ import Container from "@/components/ui/Container";
 import BackToHomeLink from "@/components/sections/BackToHomeLink";
 import TourPackageEntryClient from "@/components/tour/TourPackageEntryClient";
 import { getOptions, getPlaceOptions } from "@/app/actions/catalog";
+import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Tour Package · Booking VIP",
+export const metadata: Metadata = pageMetadata({
+  title: "Paket Tour Bali & Indonesia",
   description:
-    "Pilih destinasi, tanggal dan jumlah penumpang, lalu bandingkan paket tour pilihan kami.",
-};
+    "Paket tour Bali, Lombok, Labuan Bajo, Yogyakarta, dan Raja Ampat dengan guide privat, tiket masuk, dan antar-jemput. Pilih destinasi, tanggal, dan jumlah penumpang.",
+  path: "/tour-package",
+  keywords: [
+    "paket tour bali",
+    "tour bali",
+    "paket wisata bali",
+    "tour lombok",
+    "tour labuan bajo",
+    "tour yogyakarta",
+  ],
+});
 
 /**
  * The tour entry page.
@@ -25,6 +36,19 @@ export const metadata: Metadata = {
 export default function TourPackagePage() {
   return (
     <div className="flex min-h-screen flex-col bg-white pb-20 lg:pb-0">
+      <JsonLd
+        data={serviceSchema({
+          name: "Paket Tour Bali & Indonesia",
+          description:
+            "Paket tour Bali, Lombok, Labuan Bajo, Yogyakarta, dan Raja Ampat dengan guide privat, tiket masuk, dan antar-jemput.",
+          path: "/tour-package",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Tour Package", path: "/tour-package" },
+        ])}
+      />
       <Suspense>
         <Header variant="solid" />
       </Suspense>

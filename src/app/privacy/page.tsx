@@ -7,10 +7,15 @@ import Container from "@/components/ui/Container";
 import BackToHomeLink from "@/components/sections/BackToHomeLink";
 import LegalDocumentClient from "@/components/sections/LegalDocumentClient";
 import { getSiteInfo } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kebijakan Privasi · Booking VIP",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Kebijakan Privasi",
+  description:
+    "Kebijakan Privasi Bali VIP Fasttrack: bagaimana kami mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat memesan layanan fast track, e-VOA, transport, dan tour.",
+  path: "/privacy",
+  noIndex: false,
+});
 
 /** The public Privacy Policy page — content is edited in the admin area. */
 export default async function PrivacyPage() {

@@ -7,10 +7,14 @@ import Container from "@/components/ui/Container";
 import BackToHomeLink from "@/components/sections/BackToHomeLink";
 import LegalDocumentClient from "@/components/sections/LegalDocumentClient";
 import { getSiteInfo } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Syarat & Ketentuan · Booking VIP",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Syarat & Ketentuan",
+  description:
+    "Syarat dan Ketentuan layanan Bali VIP Fasttrack untuk fast track bandara, pengajuan e-VOA, sewa mobil, dan paket tour. Baca ketentuan pemesanan, pembayaran, dan pembatalan.",
+  path: "/terms",
+});
 
 /** The public Terms of Service page — content is edited in the admin area. */
 export default async function TermsPage() {

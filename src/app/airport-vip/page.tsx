@@ -14,12 +14,26 @@ import {
   listWizardCountries,
   listWizardServices,
 } from "@/lib/airport-vip";
+import {
+  breadcrumbSchema,
+  pageMetadata,
+  serviceSchema,
+} from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Airport VIP Service · Booking VIP",
+export const metadata: Metadata = pageMetadata({
+  title: "Fast Track Bandara Bali — Airport VIP Service",
   description:
-    "Book the Airport VIP Service — fast-track immigration, document handling and Visa on Arrival assistance at Indonesian airports.",
-};
+    "Pesan Airport VIP Service di bandara Indonesia: fast track imigrasi, penanganan dokumen, meet & greet, dan pendampingan Visa on Arrival. Konfirmasi instan lewat email.",
+  path: "/airport-vip",
+  keywords: [
+    "fast track bandara bali",
+    "fast track ngurah rai",
+    "airport vip service bali",
+    "meet and greet bandara",
+    "fast track imigrasi",
+  ],
+});
 
 /**
  * The airport VIP booking tool.
@@ -33,6 +47,19 @@ export const metadata: Metadata = {
 export default function AirportVipPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white pb-20 lg:pb-0">
+      <JsonLd
+        data={serviceSchema({
+          name: "Airport VIP Service & Fast Track Bandara",
+          description:
+            "Fast track imigrasi, meet & greet, penanganan dokumen, dan pendampingan Visa on Arrival di bandara Indonesia.",
+          path: "/airport-vip",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Airport VIP Service", path: "/airport-vip" },
+        ])}
+      />
       <Suspense>
         <Header variant="solid" />
       </Suspense>

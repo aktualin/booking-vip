@@ -6,10 +6,15 @@ import Footer from "@/components/sections/Footer";
 import SearchResults from "@/components/sections/SearchResults";
 import SearchFallback from "./SearchFallback";
 
-export const metadata: Metadata = {
-  title: "Search - Booking VIP",
-  description: "Search VIP services, transport, tours, eVOA and promos.",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Pencarian",
+  description:
+    "Cari layanan fast track bandara, e-VOA, transport, tour, dan promo Bali VIP Fasttrack.",
+  path: "/search",
+  noIndex: true,
+});
 
 export default function SearchPage() {
   return (

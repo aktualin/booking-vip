@@ -8,12 +8,22 @@ import Container from "@/components/ui/Container";
 import BackToHomeLink from "@/components/sections/BackToHomeLink";
 import TransportSearchClient from "@/components/transport/TransportSearchClient";
 import { getOptions } from "@/app/actions/catalog";
+import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Sewa Mobil · Booking VIP",
+export const metadata: Metadata = pageMetadata({
+  title: "Sewa Mobil Bali — Dengan atau Tanpa Supir",
   description:
-    "Sewa mobil dengan supir atau tanpa supir. Pilih tanggal, opsi supir, dan bandingkan armadanya.",
-};
+    "Sewa mobil di Bali dengan supir atau lepas kunci. Pilih tanggal, opsi supir, dan bandingkan armada sedan, SUV, van, sampai limousine dengan harga transparan.",
+  path: "/transport",
+  keywords: [
+    "sewa mobil bali",
+    "sewa mobil dengan supir bali",
+    "rental mobil bali",
+    "private transfer bali",
+    "airport transfer bali",
+  ],
+});
 
 /**
  * The transport entry page — "Sewa Mobil".
@@ -25,6 +35,17 @@ export const metadata: Metadata = {
 export default function TransportPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white pb-20 lg:pb-0">
+      <JsonLd
+        data={serviceSchema({
+          name: "Sewa Mobil & Private Transfer Bali",
+          description:
+            "Sewa mobil Bali dengan supir atau lepas kunci, airport transfer, dan private transfer dengan harga transparan.",
+          path: "/transport",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([{ name: "Transport", path: "/transport" }])}
+      />
       <Suspense>
         <Header variant="solid" />
       </Suspense>

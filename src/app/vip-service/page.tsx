@@ -6,13 +6,22 @@ import ServiceLayoutSkeleton from "@/components/sections/ServiceLayoutSkeleton";
 import { getServiceLineContent } from "@/app/actions/content";
 import { toServicePage } from "@/lib/servicePage";
 import { servicePages } from "@/data/services";
+import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 const fallback = servicePages["vip-service"];
 
-export const metadata: Metadata = {
-  title: `${fallback.title} - Booking VIP`,
+export const metadata: Metadata = pageMetadata({
+  title: fallback.title,
   description: fallback.intro,
-};
+  path: "/vip-service",
+  keywords: [
+    "airport vip service bali",
+    "fast track bandara bali",
+    "meet and greet bandara",
+    "vip airport service indonesia",
+  ],
+});
 
 /**
  * The Airport VIP Service index.
@@ -23,9 +32,23 @@ export const metadata: Metadata = {
  */
 export default function VipServicePage() {
   return (
-    <Suspense fallback={<ServiceLayoutSkeleton />}>
-      <VipServiceBody />
-    </Suspense>
+    <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Airport VIP Service",
+          description: fallback.intro,
+          path: "/vip-service",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Airport VIP Service", path: "/vip-service" },
+        ])}
+      />
+      <Suspense fallback={<ServiceLayoutSkeleton />}>
+        <VipServiceBody />
+      </Suspense>
+    </>
   );
 }
 
