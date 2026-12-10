@@ -18,7 +18,13 @@ import {
   SwapIcon,
   TicketIcon,
 } from "@/components/icons";
-import { serviceNav, serviceSearchFields } from "@/data/services";
+import { Car, Compass, FileCheck2, Plane } from "lucide-react";
+import {
+  serviceNav,
+  serviceRailMeta,
+  serviceSearchFields,
+  type ServiceRailIcon,
+} from "@/data/services";
 import {
   chainComplete,
   fieldValueKeys,
@@ -43,9 +49,22 @@ import type { DictKey } from "@/i18n";
  * fields, service types and catalog are keyed by it — while the nav entry
  * and the booking tool itself live at /airport-vip.
  */
-const LINE_SLUG = "vip-service";
-const SERVICE_LABEL = serviceNav[0]?.label ?? "Airport VIP Service";
-const BOOKING_HREF = serviceNav[0]?.href ?? "/airport-vip";
+function lineSlugOf(href: string): string {
+  return href === "/airport-vip" ? "vip-service" : href.replace(/^\//, "");
+}
+
+function RailGlyph({ icon }: { icon: ServiceRailIcon }) {
+  switch (icon) {
+    case "plane":
+      return <Plane width={18} height={18} />;
+    case "car":
+      return <Car width={18} height={18} />;
+    case "compass":
+      return <Compass width={18} height={18} />;
+    case "passport":
+      return <FileCheck2 width={18} height={18} />;
+  }
+}
 
 /** A search field with its copy already resolved to the active language. */
 type ResolvedField = {
@@ -80,7 +99,7 @@ const PROGRESSIVE_TAB_SLUGS = new Set(["vip-service"]);
 
 /** The shared look of a field tile — muted label on top, bold value below. */
 const TILE =
-  "flex min-h-[64px] min-w-0 flex-1 basis-full flex-col justify-center gap-1 rounded-xl bg-canvas px-4 py-2.5 transition-shadow focus-within:ring-2 focus-within:ring-brand/25 sm:basis-[calc(50%-0.375rem)] lg:basis-0";
+  "flex min-h-[64px] min-w-0 flex-1 basis-full flex-col justify-center gap-1 rounded-xl border border-slate-200/80 bg-slate-50/90 px-4 py-2.5 transition-all focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/15 sm:basis-[calc(50%-0.375rem)] lg:basis-0";
 
 /**
  * DateTimePopover / PaxPopover render the shared FieldShell (icon + label on
@@ -90,8 +109,8 @@ const TILE =
  */
 const WIDGET_TILE = [
   "min-w-0 flex-1 basis-full sm:basis-[calc(50%-0.375rem)] lg:basis-0",
-  "[&>div]:h-full [&>div]:min-h-[64px] [&>div]:rounded-xl [&>div]:bg-canvas [&>div]:px-4 [&>div]:py-2.5",
-  "[&>div]:transition-shadow [&>div]:focus-within:ring-2 [&>div]:focus-within:ring-brand/25",
+  "[&>div]:h-full [&>div]:min-h-[64px] [&>div]:rounded-xl [&>div]:border [&>div]:border-slate-200/80 [&>div]:bg-slate-50/90 [&>div]:px-4 [&>div]:py-2.5",
+  "[&>div]:transition-all [&>div]:focus-within:border-brand [&>div]:focus-within:bg-white [&>div]:focus-within:ring-2 [&>div]:focus-within:ring-brand/15",
   "[&>div>span:first-child]:hidden",
   "[&>div>span:last-child>span:first-child]:text-xs",
   "[&>div>span:last-child>div>button>span]:text-[15px] [&>div>span:last-child>div>button>span]:font-bold",
@@ -259,8 +278,11 @@ function SelectField({
 export default function HeroSearch() {
   const router = useRouter();
   const { t, lang } = useLocale();
-  // The entered values — a flat map of query-string keys.
-  const [values, setValues] = useState<Record<string, string>>({});
+  const [activeIdx, setActiveIdx] = useState(0);
+  // The entered values — keyed per service line so switching tabs preserves drafts.
+  const [valuesByService, setValuesByService] = useState<
+    Record<string, Record<string, string>>
+  >({});
   const [resume, setResume] = useState<{ href: string; label: string } | null>(
     null
   );
@@ -269,6 +291,11 @@ export default function HeroSearch() {
   const [placeTrees, setPlaceTrees] = useState<Record<string, PlaceNode[]>>({});
   const [swapSpin, setSwapSpin] = useState(0);
   const [pending, setPending] = useState(false);
+
+  const activeNav = serviceNav[activeIdx] ?? serviceNav[0]!;
+  const service = activeNav.label;
+  const bookingHref = activeNav.href;
+  const lineSlug = lineSlugOf(activeNav.href);
 
   // The fields and quick time slots come from the database; the static copy
   // is the fallback while it loads.
@@ -286,31 +313,25 @@ export default function HeroSearch() {
     return (picked ?? {}) as Record<string, string>;
   }, [home, lang]);
 
-  // The canonical service label — the identity used by the query string,
-  // the draft store and the SearchLog rows.
-  const service = SERVICE_LABEL;
-
-  // The fields come from the database (line slug `vip-service`); the static
-  // serviceSearchFields copy is the fallback. useContent's own static
-  // fallback keys off serviceNav, which no longer lists the /vip-service
-  // line, so the fallback is built here instead.
+  // The fields come from the database; the static serviceSearchFields copy is
+  // the fallback.
   const staticFields = useMemo<SearchFieldDTO[]>(
     () =>
-      (serviceSearchFields[SERVICE_LABEL] ?? []).map((f) => ({
+      (serviceSearchFields[service] ?? []).map((f) => ({
         key: f.key,
         label: { en: f.label, id: null },
         placeholder: f.placeholder ? { en: f.placeholder, id: null } : null,
         icon: f.icon,
         kind: f.kind,
       })),
-    []
+    [service]
   );
-  const dbFields = useSearchFields(LINE_SLUG);
+  const dbFields = useSearchFields(lineSlug);
   const rawFields = dbFields.length > 0 ? dbFields : staticFields;
 
   /** The fields of the service, with their copy resolved. */
   const fields = useMemo<ResolvedField[]>(() => {
-    const prefix = FIELD_COPY_PREFIX[LINE_SLUG];
+    const prefix = FIELD_COPY_PREFIX[lineSlug];
     const resolve = (copy: { en: string; id: string | null }, key: string) => {
       if (lang !== "id") return copy.en;
       if (copy.id) return copy.id;
@@ -327,7 +348,7 @@ export default function HeroSearch() {
         : undefined,
       kind: f.kind,
     }));
-  }, [rawFields, lang, t]);
+  }, [rawFields, lineSlug, lang, t]);
 
   // Fetch options for select fields
   useEffect(() => {
@@ -342,16 +363,16 @@ export default function HeroSearch() {
     for (const kind of kinds) {
       const key = kind as "airport" | "city" | "serviceType" | "country";
       // Create a unique cache key that includes the line slug for serviceType
-      const cacheKey = key === "serviceType" ? `serviceType:${LINE_SLUG}` : key;
+      const cacheKey = key === "serviceType" ? `serviceType:${lineSlug}` : key;
       if (!options[cacheKey]) {
         // Pass the line slug for serviceType to scope the options
-        const opts = key === "serviceType" ? LINE_SLUG : undefined;
+        const opts = key === "serviceType" ? lineSlug : undefined;
         getOptions(key, opts).then((opts) => {
           setOptions((prev) => ({ ...prev, [cacheKey]: opts }));
         });
       }
     }
-  }, [fields]);
+  }, [fields, lineSlug, options]);
 
   // Fetch the place hierarchy for the grouped airport / city dropdowns.
   useEffect(() => {
@@ -369,30 +390,43 @@ export default function HeroSearch() {
     }
   }, [fields, placeTrees]);
 
-  // Restore the last submitted search (persisted on this device). Only the
-  // single service is restored; older drafts pointed at /vip-service, so the
-  // resume link is rebuilt against the booking tool with the same values.
+  // Restore the last submitted search (persisted on this device).
   useEffect(() => {
     const draft = loadDraft();
-    if (!draft || draft.service !== SERVICE_LABEL) return;
+    if (!draft) return;
+    const matchedIdx = serviceNav.findIndex((s) => s.label === draft.service);
+    if (matchedIdx < 0) return;
+    const targetNav = serviceNav[matchedIdx]!;
     const params = new URLSearchParams(draft.values ?? {});
-    params.set("service", SERVICE_LABEL);
+    params.set("service", draft.service);
     setResume({
-      href: `${BOOKING_HREF}?${params.toString()}`,
+      href: `${targetNav.href}?${params.toString()}`,
       label: draft.service,
     });
-    if (draft.values && serviceSearchFields[SERVICE_LABEL]) {
-      setValues(draft.values);
+    if (draft.values && serviceSearchFields[draft.service]) {
+      setValuesByService((prev) => ({
+        ...prev,
+        [draft.service]: draft.values,
+      }));
     }
   }, []);
 
-  const currentValues = values;
+  const currentValues = valuesByService[service] ?? {};
+  const setValues = (
+    updater:
+      | Record<string, string>
+      | ((prev: Record<string, string>) => Record<string, string>)
+  ) => {
+    setValuesByService((prev) => {
+      const curr = prev[service] ?? {};
+      const next = typeof updater === "function" ? updater(curr) : updater;
+      return { ...prev, [service]: next };
+    });
+  };
 
   // Strict sequential disclosure on the gated tabs: render the chain only up
-  // to the first unfilled step. Hidden steps are unmounted (not disabled),
-  // so Tab order follows the chain and only active fields are focusable. A
-  // restored draft that already fills the chain shows every tile at once.
-  const isProgressive = PROGRESSIVE_TAB_SLUGS.has(LINE_SLUG);
+  // to the first unfilled step.
+  const isProgressive = PROGRESSIVE_TAB_SLUGS.has(lineSlug);
   const revealIndex = isProgressive
     ? firstUnfilledIndex(fields, currentValues)
     : -1;
@@ -481,8 +515,7 @@ export default function HeroSearch() {
 
   const submit = () => {
     if (pending) return;
-    // The booking tool — the wizard reads these query params.
-    const href = BOOKING_HREF;
+    const href = bookingHref;
     const params = new URLSearchParams();
 
     // Only the keys of the fields this form actually has. A restored draft can
@@ -542,7 +575,7 @@ export default function HeroSearch() {
           tree = placeTrees.city;
         } else if (f.kind === "select-country") fieldOptions = options.country ?? [];
         else {
-          fieldOptions = options[`serviceType:${LINE_SLUG}`] ?? [];
+          fieldOptions = options[`serviceType:${lineSlug}`] ?? [];
         }
 
         return (
@@ -678,9 +711,46 @@ export default function HeroSearch() {
           </p>
         </div>
 
-        {/* Search card — single service, no category rail needed */}
+        {/* Search card with floating pill category rail (tiket.com style) */}
         <div className="relative mx-auto max-w-[1120px]">
-          <div className="hero-card relative rounded-2xl bg-white px-4 py-4 shadow-xl shadow-slate-900/25 md:px-6 md:py-5">
+          {/* Floating pill bar */}
+          <div className="hero-tab relative z-10 mx-auto -mb-6 flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_8px_28px_rgba(15,23,42,0.16)] no-scrollbar">
+            {serviceNav.map((s, idx) => {
+              const slug = lineSlugOf(s.href);
+              const meta = serviceRailMeta[slug] ?? serviceRailMeta[s.href.replace(/^\//, "")];
+              const active = idx === activeIdx;
+              const label = SERVICE_LABEL_KEYS[s.label]
+                ? t(SERVICE_LABEL_KEYS[s.label])
+                : s.label;
+
+              return (
+                <button
+                  key={s.href}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                    active
+                      ? "bg-brand-soft text-brand shadow-xs"
+                      : "text-ink hover:bg-canvas"
+                  }`}
+                >
+                  {meta ? (
+                    <span className={active ? "text-brand" : "text-muted"}>
+                      <RailGlyph icon={meta.icon} />
+                    </span>
+                  ) : null}
+                  <span>{label}</span>
+                  {meta?.discountPercent ? (
+                    <span className="rounded-full bg-danger px-2 py-0.5 text-[10px] font-bold leading-none text-white">
+                      -{meta.discountPercent}%
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="hero-card relative rounded-3xl bg-white px-4 pb-5 pt-10 shadow-2xl shadow-slate-900/20 md:px-7 md:pb-6 md:pt-11">
             {/* Field row + search CTA */}
             <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
               <div className="flex flex-1 flex-wrap gap-3">{tiles}</div>
@@ -688,7 +758,7 @@ export default function HeroSearch() {
                 onClick={submit}
                 disabled={pending || chainLocked}
                 aria-busy={pending}
-                className="h-14 w-full shrink-0 rounded-xl bg-brand px-8 text-base font-bold text-white shadow-sm transition hover:bg-brand-dark active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 lg:w-auto lg:self-stretch"
+                className="min-h-[64px] w-full shrink-0 rounded-xl bg-brand px-8 text-base font-bold text-white shadow-sm transition hover:bg-brand-dark active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 lg:w-auto lg:self-stretch"
               >
                 {pending ? t("common.loading") : t("hero.search")}
               </button>
@@ -696,15 +766,12 @@ export default function HeroSearch() {
 
             {/* Resume the last search saved on this device */}
             {resume && (
-              <p className="mt-4 flex flex-wrap items-center gap-1 border-t border-line pt-4 text-sm text-muted">
+              <p className="mt-4 flex flex-wrap items-center gap-1 border-t border-line/70 pt-3.5 text-sm text-muted">
                 {t("hero.resume")}
                 <Link
                   href={resume.href}
                   className="font-semibold text-brand hover:underline"
                 >
-                  {/* The draft stores the canonical EN service label —
-                      resolve it through the shared dictionary so the strip
-                      switches with the active language. */}
                   {SERVICE_LABEL_KEYS[resume.label]
                     ? t(SERVICE_LABEL_KEYS[resume.label])
                     : resume.label}
@@ -714,12 +781,12 @@ export default function HeroSearch() {
             )}
 
             {/* Promo strip */}
-            <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                <TicketIcon width={20} height={20} />
+            <div className="mt-4 flex items-center gap-3 border-t border-line/70 pt-3.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <TicketIcon width={18} height={18} />
               </span>
-              <p className="min-w-0 flex-1 text-sm text-muted">
-                {heroCopy.promo ?? t("hero.promo")}
+              <p className="min-w-0 flex-1 text-xs text-muted sm:text-sm">
+                {heroCopy.promo ?? t("hero.promo")}{" "}
                 <Link
                   href="/search?q=promo"
                   className="font-bold text-brand hover:underline"
